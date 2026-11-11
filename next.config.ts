@@ -1,5 +1,6 @@
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
+import { APP_URL } from "./src/constants/env";
 
 const nextConfig: NextConfig = {
   images: {
@@ -7,6 +8,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "randomuser.me", pathname: "/api/portraits/**" },
       { protocol: "https", hostname: "assets.parqet.com", pathname: "/logos/**" },
     ],
+  },
+  // basquet.app links from before the web app moved to its own domain (shares, gifts, profiles) keep working.
+  async redirects() {
+    return ["/baskets", "/baskets/:path*", "/gift/:path*", "/people/:path*"].map((source) => ({ source, destination: `${APP_URL}${source}`, permanent: false }));
   },
   // PostHog goes through /ingest on this origin, so ad blockers don't drop events.
   async rewrites() {
