@@ -18,7 +18,7 @@ function Tile({ title, text, wide, children }: { title: string; text: string; wi
 }
 
 export function FriendsSection({ baskets }: { baskets: Basket[] }) {
-  const first = baskets[0]?.name ?? "Chip Kings";
+  const first = baskets[0]?.name ?? "Moonshots";
   return (
     <Container id="friends" className="pb-18 lg:pb-27">
       <SectionIntro kicker="More than buying" title="Investing is better with friends." />

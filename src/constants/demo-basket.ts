@@ -2,17 +2,14 @@ import type { Basket } from "@/types/basket";
 
 // Used only to draw the phone pictures when the backend can't be reached; live baskets replace it otherwise.
 export const DEMO_BASKET: Basket = {
-  id: "chip-kings",
-  name: "Chip Kings",
-  description: "The companies that design, make and equip the world’s chips.",
-  curator: { name: "Nia Okafor", handle: "niabuilds" },
+  id: "moonshots",
+  name: "Moonshots",
+  description: "Rockets, robotaxis and bitcoin: SpaceX, Tesla and Strategy in one basket.",
+  curator: { name: "Basquet", handle: "basquet" },
   allocation: [
-    { label: "NVDA", weight: 25, color: 1 },
-    { label: "TSM", weight: 20, color: 2 },
-    { label: "AVGO", weight: 20, color: 3 },
-    { label: "AMD", weight: 15, color: 4 },
-    { label: "ASML", weight: 10, color: 5 },
-    { label: "QCOM", weight: 10, color: 6 },
+    { label: "SPCX", weight: 40, color: 1 },
+    { label: "TSLA", weight: 35, color: 2 },
+    { label: "MSTR", weight: 25, color: 3 },
   ],
   returnPct: 38.2,
   period: "1Y",

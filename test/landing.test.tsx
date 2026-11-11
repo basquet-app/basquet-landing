@@ -19,7 +19,7 @@ describe("landing page", () => {
     render(<Hero baskets={[DEMO_BASKET]} />);
     expect(screen.getByRole("figure", { name: "Basquet Home screen" })).toBeInTheDocument();
     render(<HowItWorks basket={DEMO_BASKET} />);
-    for (const name of ["Chip Kings basket screen", "Buy Chip Kings screen", "You own Chip Kings screen"]) {
+    for (const name of ["Moonshots basket screen", "Buy Moonshots screen", "You own Moonshots screen"]) {
       expect(screen.getByRole("figure", { name })).toBeInTheDocument();
     }
   });
