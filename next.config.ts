@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "randomuser.me", pathname: "/api/portraits/**" },
-      { protocol: "https", hostname: "assets.parqet.com", pathname: "/logos/**" },
+      { protocol: "https", hostname: "api.coinbase.com", pathname: "/v1/tokenized-stocks/images/**" },
+      { protocol: "https", hostname: "metadata.coinbase.com", pathname: "/equity_icons/**" },
     ],
   },
   // basquet.app links from before the web app moved to its own domain (shares, gifts, profiles) keep working.
