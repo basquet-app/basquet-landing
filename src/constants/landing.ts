@@ -1,10 +1,15 @@
 import type { IconName } from "@/constants/icons";
 
+export const SUPPORT_EMAIL = "help@basquet.app";
+
+// Last change to the Privacy policy, Terms or deletion page.
+export const LEGAL_UPDATED = "11 November 2026";
+
 export const NAV_LINKS = [
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Baskets", href: "#baskets" },
-  { label: "Gifting", href: "#friends" },
-  { label: "FAQ", href: "#faq" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Baskets", href: "/#baskets" },
+  { label: "Gifting", href: "/#friends" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const TRUST_TICKS = ["Gas-free", "No seed phrase", "Sell any time"];
@@ -30,12 +35,18 @@ export const FAQ = [
   { q: "Is Basquet financial advice?", a: "No. Baskets, the feed and Ask help you explore, but you decide what to buy. Investing involves risk." },
 ];
 
-// Only pages that exist in the web app; more columns come once there are pages to link to.
+// Only pages that exist; more come once there are pages to link to.
 export const FOOTER_LINKS = [
   { label: "Baskets", path: "/baskets" },
   { label: "Learn", path: "/learn" },
   { label: "Ask", path: "/ask" },
   { label: "Open the web app", path: "/" },
+];
+
+export const LEGAL_LINKS = [
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Delete your account", href: "/delete-account" },
 ];
 
 export const LEGAL =

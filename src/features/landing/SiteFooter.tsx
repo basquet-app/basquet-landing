@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { FOOTER_LINKS, LEGAL } from "@/constants/landing";
+import { FOOTER_LINKS, LEGAL, LEGAL_LINKS } from "@/constants/landing";
 import { appUrl } from "@/lib/app-url";
 
 export function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-landing px-5 lg:px-6">
-      <div className="mt-18 flex flex-col gap-7 border-t border-line pt-11 pb-7 lg:mt-27 lg:flex-row lg:justify-between lg:pt-16 lg:pb-10">
-        <div className="flex flex-col gap-3">
+      <div className="mt-18 flex flex-col gap-7 border-t border-line pt-11 pb-7 lg:mt-27 lg:flex-row lg:gap-16 lg:pt-16 lg:pb-10">
+        <div className="flex flex-col gap-3 lg:mr-auto">
           <Logo size="lg" />
           <p className="max-w-75 text-small text-ink-2">Baskets of tokenized stocks on Base. Buy, share, gift and copy, from $5.</p>
         </div>
@@ -16,6 +17,16 @@ export function SiteFooter() {
             {FOOTER_LINKS.map((l) => (
               <li key={l.label}>
                 <a href={appUrl(l.path)} className="focus-ring rounded-sm text-control leading-7.5 text-ink-2 transition-colors hover:text-ink">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2 className="mb-3.5 text-small font-semibold">Legal</h2>
+          <ul className="flex flex-col">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="focus-ring rounded-sm text-control leading-7.5 text-ink-2 transition-colors hover:text-ink">{l.label}</Link>
               </li>
             ))}
           </ul>

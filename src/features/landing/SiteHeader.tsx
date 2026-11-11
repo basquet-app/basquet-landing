@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { NAV_LINKS } from "@/constants/landing";
 import { appUrl } from "@/lib/app-url";
@@ -7,9 +8,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-canvas/70 backdrop-blur-xl">
       <div className="mx-auto flex h-18 w-full max-w-landing items-center justify-between gap-6 px-5 lg:h-23 lg:px-6">
-        <a href="#top" aria-label="Basquet home" className="focus-ring rounded-sm">
+        <Link href="/" aria-label="Basquet home" className="focus-ring rounded-sm">
           <Logo size="lg" />
-        </a>
+        </Link>
         <nav aria-label="Sections" className="hidden items-center gap-9 text-body font-medium text-ink-2 lg:flex">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} className="focus-ring rounded-sm transition-colors hover:text-ink">
