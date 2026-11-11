@@ -1,0 +1,45 @@
+/* Marketing type sizes from the landing design (lp-desktop / lp-mobile). */
+@theme {
+  --text-hero: 92px;
+  --text-hero--line-height: 90px;
+  --text-hero--letter-spacing: -0.05em;
+  --text-hero--font-weight: 600;
+  --text-hero-sm: 52px;
+  --text-hero-sm--line-height: 54px;
+  --text-hero-sm--letter-spacing: -0.045em;
+  --text-hero-sm--font-weight: 600;
+  --text-headline: 60px;
+  --text-headline--line-height: 62px;
+  --text-headline--letter-spacing: -0.045em;
+  --text-headline--font-weight: 600;
+  --text-headline-sm: 36px;
+  --text-headline-sm--line-height: 40px;
+  --text-headline-sm--letter-spacing: -0.04em;
+  --text-headline-sm--font-weight: 600;
+  --text-band: 64px;
+  --text-band--line-height: 64px;
+  --text-band--letter-spacing: -0.05em;
+  --text-band--font-weight: 600;
+  --text-band-sm: 40px;
+  --text-band-sm--line-height: 42px;
+  --text-band-sm--letter-spacing: -0.045em;
+  --text-band-sm--font-weight: 600;
+  --text-tile: 30px;
+  --text-tile--line-height: 36px;
+  --text-tile--letter-spacing: -0.03em;
+  --text-tile--font-weight: 600;
+  --text-tile-sm: 24px;
+  --text-tile-sm--line-height: 30px;
+  --text-tile-sm--letter-spacing: -0.025em;
+  --text-tile-sm--font-weight: 600;
+  --text-intro: 20px;
+  --text-intro--line-height: 30px;
+  --text-intro-sm: 17px;
+  --text-intro-sm--line-height: 26px;
+  --text-share: 52px;
+  --text-share--line-height: 52px;
+  --text-share--letter-spacing: -0.045em;
+  --text-share--font-weight: 600;
+  --radius-band: 40px;
+  --container-landing: 1200px;
+}

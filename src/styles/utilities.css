@@ -1,0 +1,77 @@
+@utility glass-rim {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--glass-line);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+}
+
+@utility glass {
+  position: relative;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  box-shadow: var(--elevation-glass);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+@utility tone-accent {
+  background-color: var(--lime);
+  color: var(--on-lime);
+  --ring-bg: var(--lime);
+  --ink: var(--on-lime);
+  --ink-2: var(--on-lime-2);
+  --accent: var(--on-lime);
+  --up: var(--on-lime);
+  --down: var(--on-lime);
+  --line: color-mix(in srgb, var(--on-lime) 14%, transparent);
+  --glass-2: color-mix(in srgb, var(--on-lime) 9%, transparent);
+  --glass-3: color-mix(in srgb, var(--on-lime) 15%, transparent);
+  --glass-line: transparent;
+  --elevation-glass: none;
+  --up-soft: color-mix(in srgb, var(--on-lime) 10%, transparent);
+  --down-soft: color-mix(in srgb, var(--on-lime) 10%, transparent);
+}
+
+@utility ring-bg {
+  box-shadow: 0 0 0 2px var(--ring-bg, var(--canvas));
+}
+
+/* Reserve two lines of text so neighbouring cards line up even with short copy. */
+@utility min-h-two-lines {
+  min-height: 2lh;
+}
+
+
+/* Separator that starts where a row's text begins (after its avatar or icon) instead of
+   running the full width. The number is the inset in spacing units, e.g. divider-inset-13 = 52px. */
+@utility divider-inset-* {
+  position: relative;
+  &:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: calc(var(--spacing) * --value(integer));
+    border-top: 1px solid var(--color-line);
+  }
+}
