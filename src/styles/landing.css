@@ -43,3 +43,11 @@
   --radius-band: 40px;
   --container-landing: 1200px;
 }
+
+/* Sideways carousels scroll by swipe, like the app; no scrollbar track under them. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

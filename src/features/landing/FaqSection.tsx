@@ -8,7 +8,7 @@ export function FaqSection() {
   return (
     <Container id="faq" className="pb-18 lg:pb-27">
       <SectionIntro kicker="FAQ" title="Questions, answered." />
-      <div className="mt-6 grid items-start gap-3.5 lg:mt-12 lg:grid-cols-2 lg:gap-4">
+      <div className="mt-6 grid items-start gap-3.5 md:grid-cols-2 lg:mt-12 lg:gap-4">
         {FAQ.map((f, i) => (
           <details key={f.q} open={i < 2} className="glass glass-rim group rounded-md px-5.5 py-5 lg:px-7 lg:py-6.5">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-sm text-section focus-ring">

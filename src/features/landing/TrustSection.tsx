@@ -5,9 +5,9 @@ import { Container } from "./Container";
 export function TrustSection() {
   return (
     <Container className="pb-18 lg:pb-27">
-      <ul className="grid gap-3.5 lg:grid-cols-3 lg:gap-4">
+      <ul className="grid gap-3.5 md:grid-cols-3 lg:gap-4">
         {TRUST.map((t) => (
-          <li key={t.title} className="glass glass-rim flex items-center gap-3 rounded-md p-4.5 lg:flex-col lg:items-start lg:gap-3 lg:rounded-lg lg:p-7">
+          <li key={t.title} className="glass glass-rim flex items-center gap-3 rounded-md p-4.5 md:flex-col md:items-start md:gap-3 lg:rounded-lg lg:p-7">
             <span className="grid size-10 flex-none place-items-center rounded-full bg-glass-2 lg:size-12">
               <Icon name={t.icon} size={22} />
             </span>

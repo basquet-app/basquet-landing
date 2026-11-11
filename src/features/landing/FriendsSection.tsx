@@ -22,7 +22,7 @@ export function FriendsSection({ baskets }: { baskets: Basket[] }) {
   return (
     <Container id="friends" className="pb-18 lg:pb-27">
       <SectionIntro kicker="More than buying" title="Investing is better with friends." />
-      <div className="mt-8 grid gap-3.5 lg:mt-14 lg:grid-cols-12 lg:gap-5">
+      <div className="mt-8 grid gap-3.5 md:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:gap-5">
         <Tile wide title="Gift stocks like a gift card" text="Send $5 or more of any basket to an X handle or a link. If they’re new, the gift brings them in.">
           <div className="lg:ml-auto lg:w-90">
             <GiftCard from="niabuilds" to="leowatches" amount={25} basketName={first} message="Happy birthday! Your first basket is on me." status="pending" />
