@@ -4,13 +4,24 @@ import { BasketsSection } from "@/features/landing/BasketsSection";
 import { FaqSection } from "@/features/landing/FaqSection";
 import { GetAppBand } from "@/features/landing/GetAppBand";
 import { Hero } from "@/features/landing/Hero";
+import { HowItWorks } from "@/features/landing/HowItWorks";
 import { track } from "@/lib/observability/analytics";
+import { DEMO_BASKET } from "@/constants/demo-basket";
 
 describe("landing page", () => {
   it("sends both hero buttons into the web app", () => {
-    render(<Hero />);
+    render(<Hero baskets={[DEMO_BASKET]} />);
     expect(screen.getByRole("link", { name: "Start with $5" })).toHaveAttribute("href", "http://localhost:3100/sign-in");
     expect(screen.getByRole("link", { name: "Explore baskets" })).toHaveAttribute("href", "http://localhost:3100/baskets");
+  });
+
+  it("shows the app's screens as phones, following one basket through the steps", () => {
+    render(<Hero baskets={[DEMO_BASKET]} />);
+    expect(screen.getByRole("figure", { name: "Basquet Home screen" })).toBeInTheDocument();
+    render(<HowItWorks basket={DEMO_BASKET} />);
+    for (const name of ["Chip Kings basket screen", "Buy Chip Kings screen", "You own Chip Kings screen"]) {
+      expect(screen.getByRole("figure", { name })).toBeInTheDocument();
+    }
   });
 
   it("hides the baskets section when there are no live baskets", () => {

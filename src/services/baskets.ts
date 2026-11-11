@@ -28,3 +28,8 @@ export async function listBaskets(): Promise<Basket[]> {
 export function pickShowcase(baskets: Basket[], count: number): Basket[] {
   return [...baskets].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.returnPct - a.returnPct).slice(0, count);
 }
+
+// People share their winners, so the share card shows the best performer.
+export function bestOf(baskets: Basket[]): Basket {
+  return baskets.reduce((top, b) => (b.returnPct > top.returnPct ? b : top));
+}

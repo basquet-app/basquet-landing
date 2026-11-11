@@ -1,25 +1,20 @@
-import { BasketCard } from "@/components/market/BasketCard";
 import { Avatar } from "@/components/ui/Avatar";
 import { GiftCard } from "@/components/wallet/GiftCard";
-import { appUrl } from "@/lib/app-url";
+import { HomeScreen } from "@/features/phone/screens/HomeScreen";
 import type { Basket } from "@/types/basket";
 
-// This week's featured basket (live), with a copy and a gift floating around it to show the social side.
-export function HeroArt({ featured }: { featured?: Basket }) {
-  const name = featured?.name ?? "Chip Kings";
+// The app's Home on a phone, with a copy and a gift floating beside it on wide screens.
+export function HeroArt({ baskets }: { baskets: Basket[] }) {
+  const name = baskets[0].name;
   return (
-    <div className="relative mx-auto flex w-full max-w-md flex-col gap-4 lg:min-h-150 lg:max-w-none lg:block">
-      {featured ? (
-        <div className="lg:absolute lg:top-0 lg:left-0 lg:w-95">
-          <BasketCard basket={featured} href={appUrl(`/baskets/${featured.id}`)} />
-        </div>
-      ) : null}
-      <div className="glass glass-rim flex items-center gap-2.5 self-start rounded-full py-2.5 pr-4.5 pl-2.5 lg:absolute lg:top-90 lg:-right-2 lg:z-10">
+    <div className="relative mx-auto flex w-full max-w-130 justify-center">
+      <HomeScreen baskets={baskets} />
+      <div aria-hidden className="glass glass-rim absolute top-80 -left-2 hidden items-center gap-2.5 rounded-full py-2.5 pr-4.5 pl-2.5 sm:flex xl:-left-10">
         <Avatar name="Leo Park" size="md" />
         <span className="text-control font-semibold">@leowatches copied {name}</span>
       </div>
-      <div className="w-full sm:w-80 sm:self-end lg:absolute lg:right-6 lg:bottom-0 lg:z-10 lg:w-75">
-        <GiftCard from="niabuilds" amount={25} basketName={name} items={featured?.allocation.slice(0, 3)} status="ready" />
+      <div aria-hidden className="absolute -right-2 bottom-4 hidden w-64 sm:block xl:-right-12">
+        <GiftCard from="niabuilds" amount={25} basketName={name} items={baskets[0].allocation.slice(0, 3)} status="ready" />
       </div>
     </div>
   );
