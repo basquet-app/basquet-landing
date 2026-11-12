@@ -22,7 +22,7 @@ export function BoughtScreen({ basket }: { basket: Basket }) {
         <span className="text-[36px] leading-10 font-semibold tracking-tight whitespace-nowrap tabular-nums">{up ? "↑" : "↓"} {Math.abs(basket.returnPct).toFixed(2)}%</span>
         <span className="flex items-center justify-between text-caption font-semibold">
           <span>@niabuilds · {basket.period} return</span>
-          <span>basquet.app</span>
+          <span>basquet</span>
         </span>
       </div>
     </PhoneFrame>

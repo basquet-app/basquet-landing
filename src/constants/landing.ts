@@ -1,6 +1,7 @@
 import type { IconName } from "@/constants/icons";
 
-export const SUPPORT_EMAIL = "help@basquet.app";
+// One setting, changed together with the domain. The default is a placeholder on a domain we don't own yet: set this before launch.
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "help@basquet.app";
 
 // Last change to the Privacy policy, Terms or deletion page.
 export const LEGAL_UPDATED = "11 November 2026";
