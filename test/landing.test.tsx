@@ -9,10 +9,10 @@ import { track } from "@/lib/observability/analytics";
 import { DEMO_BASKET } from "@/constants/demo-basket";
 
 describe("landing page", () => {
-  it("sends both hero buttons into the web app", () => {
+  it("sends the hero button into the web app's baskets, with no sign-in link on the landing", () => {
     render(<Hero baskets={[DEMO_BASKET]} />);
-    expect(screen.getByRole("link", { name: "Start with $5" })).toHaveAttribute("href", "http://localhost:3100/sign-in");
     expect(screen.getByRole("link", { name: "Explore baskets" })).toHaveAttribute("href", "http://localhost:3100/baskets");
+    expect(screen.queryByRole("link", { name: "Start with $5" })).not.toBeInTheDocument();
   });
 
   it("shows the app's screens as phones, following one basket through the steps", () => {
