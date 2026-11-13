@@ -6,6 +6,9 @@ export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "help@basq
 // Last change to the Privacy policy, Terms or deletion page.
 export const LEGAL_UPDATED = "11 November 2026";
 
+// Where the build is posted, day by day.
+export const X_URL = "https://x.com/deeksharungta";
+
 // The public iPhone beta on TestFlight.
 export const TESTFLIGHT_URL = "https://testflight.apple.com/join/qjH9WjCV";
 
@@ -49,6 +52,7 @@ export const FOOTER_LINKS: { label: string; path?: string; href?: string }[] = [
   { label: "Ask", path: "/ask" },
   { label: "Open the web app", path: "/" },
   { label: "iPhone beta", href: TESTFLIGHT_URL },
+  { label: "X", href: X_URL },
 ];
 
 export const LEGAL_LINKS = [
