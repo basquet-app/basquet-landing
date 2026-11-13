@@ -10,9 +10,20 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "metadata.coinbase.com", pathname: "/equity_icons/**" },
     ],
   },
-  // basquet.app links from before the web app moved to its own domain (shares, gifts, profiles) keep working.
+  // basquet.trade links from before the web app moved to its own domain (shares, gifts, profiles) keep working.
   async redirects() {
     return ["/baskets", "/baskets/:path*", "/gift/:path*", "/people/:path*"].map((source) => ({ source, destination: `${APP_URL}${source}`, permanent: false }));
+  },
+  // The landing page holds no session, so it needs no script policy; these stop framing, MIME sniffing and plain http.
+  async headers() {
+    const headers = [
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+      ...(process.env.NODE_ENV === "production" ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }] : []),
+    ];
+    return [{ source: "/:path*", headers }];
   },
   // PostHog goes through /ingest on this origin, so ad blockers don't drop events.
   async rewrites() {
