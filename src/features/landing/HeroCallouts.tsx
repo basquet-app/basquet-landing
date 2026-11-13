@@ -15,18 +15,18 @@ function Callout({ className, line = "down", children }: CalloutProps) {
     </span>
   );
   return (
-    <div className={cn("absolute z-10 hidden flex-col items-center gap-0 lg:flex", line === "up" && "flex-col-reverse", className)}>
+    <div className={cn("absolute z-10 hidden flex-col items-center gap-0 xl:flex", line === "up" && "flex-col-reverse", className)}>
       <div className="glass glass-rim rounded-sm px-3.5 py-2.5 text-left">{children}</div>
       <span className={cn(line === "up" && "rotate-180")}>{stem}</span>
     </div>
   );
 }
 
-// Live numbers around the headline, from the basket doing best this week; desktop only, where there is room for them.
+// Live numbers around the headline, from the basket doing best this week; wide screens only, where they clear the headline.
 export function HeroCallouts({ lead }: { lead: Basket }) {
   return (
     <>
-      <Callout className="top-1/6 left-1/12">
+      <Callout className="top-1/8 left-1/20">
         <span className="flex items-center gap-2.5">
           <Spheres items={lead.allocation.slice(0, 3)} size={24} />
           <span>
@@ -35,7 +35,7 @@ export function HeroCallouts({ lead }: { lead: Basket }) {
           </span>
         </span>
       </Callout>
-      <Callout className="top-1/5 right-1/10">
+      <Callout className="top-1/6 right-1/20">
         <span className="block text-caption text-ink-2">Network fees</span>
         <span className="block text-control font-semibold">$0.00 · gas-free</span>
       </Callout>
