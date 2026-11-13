@@ -19,3 +19,14 @@ export const STOCK_STROKE: Record<StockColor, string> = {
   6: "stroke-stock-6",
   other: "stroke-stock-other",
 };
+
+// For SVG shapes, which take fill rather than background.
+export const STOCK_SVG_FILL: Record<StockColor, string> = {
+  1: "fill-stock-1",
+  2: "fill-stock-2",
+  3: "fill-stock-3",
+  4: "fill-stock-4",
+  5: "fill-stock-5",
+  6: "fill-stock-6",
+  other: "fill-stock-other",
+};

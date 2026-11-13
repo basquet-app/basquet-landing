@@ -51,3 +51,33 @@
     display: none;
   }
 }
+
+/* The hero and closing frames: a soft light from the top right over the surface, like a lens catching the room. */
+@utility haze {
+  background:
+    radial-gradient(55% 65% at 80% 12%, var(--mist) 0%, transparent 62%),
+    radial-gradient(38% 48% at 66% 28%, var(--mist-2) 0%, transparent 72%),
+    radial-gradient(60% 55% at 12% 100%, var(--mist-3) 0%, transparent 70%),
+    var(--surface);
+}
+
+/* Film grain over a surface; content inside sits above it with relative z-10. */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* A hairline that fades out, joining a floating callout to the point it marks. */
+@utility callout-line {
+  width: 1px;
+  background: linear-gradient(to bottom, var(--glass-3), transparent);
+}

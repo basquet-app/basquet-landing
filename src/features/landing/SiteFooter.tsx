@@ -16,7 +16,7 @@ export function SiteFooter() {
           <ul className="grid grid-cols-2 gap-x-10 lg:grid-cols-1">
             {FOOTER_LINKS.map((l) => (
               <li key={l.label}>
-                <a href={appUrl(l.path)} className="focus-ring rounded-sm text-control leading-7.5 text-ink-2 transition-colors hover:text-ink">{l.label}</a>
+                <a href={l.href ?? appUrl(l.path)} {...(l.href ? { target: "_blank", rel: "noreferrer" } : {})} className="focus-ring rounded-sm text-control leading-7.5 text-ink-2 transition-colors hover:text-ink">{l.label}</a>
               </li>
             ))}
           </ul>

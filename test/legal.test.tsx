@@ -25,7 +25,7 @@ describe("legal pages", () => {
     expect(screen.getByRole("heading", { name: "By email" })).toBeInTheDocument();
   });
 
-  it("sends old basquet.app basket and gift links to the web app", async () => {
+  it("sends old basquet.trade basket and gift links to the web app", async () => {
     const redirects = await nextConfig.redirects!();
     expect(redirects.map((r) => r.source)).toEqual(expect.arrayContaining(["/baskets/:path*", "/gift/:path*", "/people/:path*"]));
     expect(redirects.every((r) => r.destination.startsWith("http://localhost:3100/"))).toBe(true);

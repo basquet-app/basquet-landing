@@ -1,32 +1,29 @@
-import { Backdrop } from "@/components/brand/Backdrop";
 import { BasketsSection } from "@/features/landing/BasketsSection";
+import { ClosingFrame } from "@/features/landing/ClosingFrame";
 import { FaqSection } from "@/features/landing/FaqSection";
-import { FriendsSection } from "@/features/landing/FriendsSection";
-import { GetAppBand } from "@/features/landing/GetAppBand";
+import { FeaturePanels } from "@/features/landing/FeaturePanels";
 import { Hero } from "@/features/landing/Hero";
-import { HowItWorks } from "@/features/landing/HowItWorks";
+import { InsideSection } from "@/features/landing/InsideSection";
 import { SiteFooter } from "@/features/landing/SiteFooter";
 import { SiteHeader } from "@/features/landing/SiteHeader";
-import { TrustSection } from "@/features/landing/TrustSection";
 import { DEMO_BASKET } from "@/constants/demo-basket";
 import { bestOf, listBaskets, pickShowcase } from "@/services/baskets";
 
 export default async function LandingPage() {
-  const showcase = pickShowcase(await listBaskets(), 4);
-  // The phone pictures always need a basket to draw; without the backend they use the demo one.
-  const pictured = showcase.length ? showcase : [DEMO_BASKET];
+  const all = await listBaskets();
+  const showcase = pickShowcase(all, 4);
+  // Every section quotes a real basket; without the backend they use the demo one instead of leaving holes.
+  const lead = showcase.length ? bestOf(showcase) : DEMO_BASKET;
   return (
-    <div id="top" className="relative isolate overflow-hidden">
-      <Backdrop className="-z-10" />
+    <div id="top" className="relative isolate">
       <SiteHeader />
       <main>
-        <Hero baskets={pictured} />
-        <HowItWorks basket={bestOf(pictured)} />
+        <Hero lead={lead} baskets={all.length ? all : [DEMO_BASKET]} />
+        <InsideSection lead={lead} />
+        <FeaturePanels />
         <BasketsSection baskets={showcase} />
-        <FriendsSection baskets={showcase} />
-        <TrustSection />
         <FaqSection />
-        <GetAppBand />
+        <ClosingFrame />
       </main>
       <SiteFooter />
     </div>
