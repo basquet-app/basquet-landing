@@ -19,11 +19,8 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2.5">
-          <CtaLink cta="nav_open_app" href={appUrl("/")} variant="tertiary" className="hidden sm:inline-flex">
+          <CtaLink cta="nav_open_app" href={appUrl("/")} size="sm" className="sm:h-12 sm:px-5 sm:text-body">
             Open web app
-          </CtaLink>
-          <CtaLink cta="nav_start" href={appUrl("/sign-in")} size="sm" className="sm:h-12 sm:px-5 sm:text-body">
-            Start with $5
           </CtaLink>
         </div>
       </div>

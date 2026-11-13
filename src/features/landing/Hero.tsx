@@ -22,10 +22,7 @@ export function Hero({ baskets }: { baskets: Basket[] }) {
           Buy a whole theme in one tap: curated baskets of tokenized stocks, or one you build yourself. Share it, gift it, or copy what your friends own.
         </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center lg:mt-10 lg:justify-start">
-          <CtaLink cta="hero_start" href={appUrl("/sign-in")} size="lg">
-            Start with $5
-          </CtaLink>
-          <CtaLink cta="hero_explore" href={appUrl("/baskets")} size="lg" variant="secondary">
+          <CtaLink cta="hero_explore" href={appUrl("/baskets")} size="lg">
             Explore baskets
           </CtaLink>
         </div>
