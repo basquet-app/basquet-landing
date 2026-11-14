@@ -37,7 +37,7 @@ export function HeroCallouts({ lead }: { lead: Basket }) {
       </Callout>
       <Callout className="top-1/6 right-1/20">
         <span className="block text-caption text-ink-2">Network fees</span>
-        <span className="block text-control font-semibold">$0.00 · gas-free</span>
+        <span className="block text-control font-semibold">$0.00 for you</span>
       </Callout>
       <Callout className="bottom-1/4 left-1/8" line="up">
         <span className="block text-caption text-ink-2">Gift a basket</span>

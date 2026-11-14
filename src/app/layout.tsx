@@ -7,7 +7,7 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const TITLE = "Basquet: baskets of stocks, from $5";
-const DESCRIPTION = "Buy a whole theme in one tap: curated baskets of tokenized stocks on Base. Share them, gift them, or copy what your friends own.";
+const DESCRIPTION = "Buy a group of stocks around one idea in a single tap. Baskets of tokenized stocks on Base, from $5, to share or send as gifts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

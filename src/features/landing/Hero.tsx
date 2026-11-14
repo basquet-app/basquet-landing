@@ -20,12 +20,12 @@ export function Hero({ lead, baskets }: HeroProps) {
         <HeroCallouts lead={lead} />
         <div className="relative z-10 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-5 pt-16 pb-10 text-center lg:pt-24">
           <h1 className="text-hero-sm text-balance lg:text-hero">
-            Baskets of stocks.
+            Baskets of stocks,
             <br />
-            <span className="text-ink-2">From $5.</span>
+            <span className="text-ink-2">from $5</span>
           </h1>
           <p className="mt-5 max-w-xl text-intro-sm text-ink-2 lg:mt-7 lg:text-intro">
-            Buy a whole theme in one tap: curated baskets of tokenized stocks, or one you build yourself. Share it, gift it, or copy what your friends own.
+            Buy a group of stocks around one idea in a single tap. Pick one of ours or build your own, then share it or send it as a gift.
           </p>
           <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row lg:mt-10">
             <CtaLink cta="hero_open_app" href={appUrl("/baskets")} variant="secondary" size="lg">
