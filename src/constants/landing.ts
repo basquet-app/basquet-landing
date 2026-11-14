@@ -21,28 +21,28 @@ export const NAV_LINKS = [
 
 // How it works, as the slim panels: the three steps first, then what comes after the first buy.
 export const FEATURES: { icon: IconName; title: string; text: string }[] = [
-  { icon: "basket", title: "Pick a basket", text: "Curated by Basquet, or built by people you follow. Every basket shows what’s inside and how it has done." },
-  { icon: "zap", title: "Buy from $5", text: "One tap, no gas, no broker account. Basquet covers the network fees, so $5 buys $5." },
-  { icon: "gift", title: "Share, gift or copy", text: "Post why you bought, send a basket to a friend, or copy one in a tap." },
+  { icon: "basket", title: "Pick a basket", text: "Pick one of ours or one made by people you follow. Every basket shows what’s inside and how it has done." },
+  { icon: "zap", title: "Buy from $5", text: "One tap, no broker account. We pay the network fees, so $5 buys $5 of stocks." },
+  { icon: "gift", title: "Share, gift or copy", text: "Post why you bought, send a basket to a friend or copy one you like." },
   { icon: "repeat", title: "Recurring buys", text: "Buy the same basket every week or month, from $5. Pause or stop any time." },
-  { icon: "sliders", title: "Rebalance", text: "Prices drift. One tap puts a basket back to the weights it was built with." },
-  { icon: "sparkle", title: "Ask", text: "Ask about any basket or stock in plain words. It explains; you decide." },
+  { icon: "sliders", title: "Rebalance", text: "Prices move and weights drift. One tap puts a basket back to its target weights." },
+  { icon: "sparkle", title: "Ask", text: "Ask about any basket or stock in plain words. It explains, and you decide." },
 ];
 
 // The small print beside the headline: true of every account.
 export const PROMISES = [
-  { title: "Gas-free", text: "Basquet covers the network fees" },
-  { title: "No seed phrase", text: "Sign in with email" },
-  { title: "Sell any time", text: "The money lands in your balance" },
+  { title: "No network fees", text: "We pay them for you" },
+  { title: "Sign in with email", text: "No seed phrase to save" },
+  { title: "Sell any time", text: "Cash goes back to your balance" },
 ];
 
 export const FAQ = [
-  { q: "What is a tokenized stock?", a: "A token on Base that tracks the price of a share. Basquet buys them for you and shows them like any other holding." },
-  { q: "Do I need a crypto wallet?", a: "No. Sign in with email and Basquet creates your wallet for you. There’s no seed phrase to write down." },
-  { q: "How much does it cost?", a: "Baskets start at $5. Basquet covers the network fees, so every buy is gas-free." },
-  { q: "Can I sell any time?", a: "Yes. Sell a whole basket or a single stock whenever you like, and the money lands in your balance." },
-  { q: "What happens when I gift a basket?", a: "They get a link. One tap claims it, and new friends get a wallet on the way in." },
-  { q: "Is Basquet financial advice?", a: "No. Baskets, the feed and Ask help you explore, but you decide what to buy. Investing involves risk." },
+  { q: "What is a tokenized stock?", a: "A token on Base that follows the price of one share and is backed by the real share. We buy them for you and show them like any other holding." },
+  { q: "Do I need a crypto wallet?", a: "No. Sign in with email and we set up a wallet for you. There’s no seed phrase to write down." },
+  { q: "How much does it cost?", a: "Baskets start at $5. We pay the network fees on every buy, sell and gift." },
+  { q: "Can I sell any time?", a: "Yes. Sell a whole basket or a single stock whenever you like, and the cash goes back to your balance." },
+  { q: "What happens when I gift a basket?", a: "They get a link and claim it in one tap. If they’re new, we set up a wallet for them. Unclaimed gifts come back to you after 30 days." },
+  { q: "Is Basquet financial advice?", a: "No. Baskets, the feed and Ask help you look around, and you decide what to buy. Investing involves risk." },
 ];
 
 // Only pages that exist; more come once there are pages to link to.

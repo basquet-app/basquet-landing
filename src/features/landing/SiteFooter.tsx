@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mt-18 flex flex-col gap-7 border-t border-line pt-11 pb-7 lg:mt-27 lg:flex-row lg:gap-16 lg:pt-16 lg:pb-10">
         <div className="flex flex-col gap-3 lg:mr-auto">
           <Logo size="lg" />
-          <p className="max-w-75 text-small text-ink-2">Baskets of tokenized stocks on Base. Buy, share, gift and copy, from $5.</p>
+          <p className="max-w-75 text-small text-ink-2">Baskets of tokenized stocks on Base, from $5. Buy them, share them or send them as gifts.</p>
         </div>
         <nav aria-label="Basquet">
           <h2 className="mb-3.5 text-small font-semibold">Product</h2>

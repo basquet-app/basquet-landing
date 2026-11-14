@@ -4,7 +4,7 @@ import type { Basket } from "@/types/basket";
 export const DEMO_BASKET: Basket = {
   id: "moonshots",
   name: "Moonshots",
-  description: "Rockets, robotaxis and bitcoin: SpaceX, Tesla and Strategy in one basket.",
+  description: "Rockets, robotaxis and bitcoin. SpaceX, Tesla and Strategy in one basket.",
   curator: { name: "Basquet", handle: "basquet" },
   allocation: [
     { label: "SPCX", weight: 40, color: 1 },

@@ -13,7 +13,7 @@ export function FeaturePanels() {
   const [active, setActive] = useState(0);
   return (
     <Container id="how-it-works" className="pb-18 lg:pb-27">
-      <SectionIntro kicker="How it works" title="Pick it. Buy it. Share it." />
+      <SectionIntro kicker="The basics" title="How it works" />
       <ul className="mt-8 flex flex-col gap-3 lg:mt-12 lg:h-105 lg:flex-row">
         {FEATURES.map((f, i) => {
           const open = i === active;

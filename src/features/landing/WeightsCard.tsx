@@ -31,7 +31,7 @@ export function WeightsCard({ basket, className }: { basket: Basket; className?:
           </li>
         ))}
       </ul>
-      <p className="mt-auto text-caption text-ink-3">Weights are the basket’s targets; Rebalance puts it back to them in one tap.</p>
+      <p className="mt-auto text-caption text-ink-3">Weights are the basket’s targets. Rebalance puts it back to them in one tap.</p>
     </section>
   );
 }
