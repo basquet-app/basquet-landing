@@ -15,7 +15,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "A push notification token for your phone, if you allow notifications.",
       "Crash and error reports, without your name, email or messages.",
       "How you use the app (screens opened, buttons tapped), linked to your account ID.",
-      "Your IP address, for security, rate limits and when you add funds, and the country it places you in, because Basquet can only be used where tokenized stocks are offered. We don't store your location.",
+      "Your IP address, for security and rate limits, and the country it places you in, because Basquet can only be used where tokenized stocks are offered. We don't store your location.",
     ],
   },
   {
@@ -40,7 +40,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     paragraphs: ["Only the services that help us run Basquet, and only what each one needs:"],
     items: [
       "Privy, for sign-in and your wallet.",
-      "Coinbase, when you add funds: your wallet address and IP address.",
+      "Coinbase, which serves the stock logos the apps load: your IP address, as with any image.",
       "Anthropic, to answer questions you ask in Ask.",
       "Sentry, for crash and error reports.",
       "PostHog, for product analytics.",
