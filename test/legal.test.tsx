@@ -9,7 +9,7 @@ describe("legal pages", () => {
   it("renders the privacy policy with every service we share data with", () => {
     render(<PrivacyPage />);
     expect(screen.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeInTheDocument();
-    for (const name of ["Privy", "Coinbase", "Anthropic", "Sentry", "PostHog", "Expo", "Railway"]) {
+    for (const name of ["Privy", "Coinbase", "Anthropic", "Sentry", "PostHog", "Expo", "Resend", "Railway"]) {
       expect(screen.getByText(new RegExp(`^${name},`))).toBeInTheDocument();
     }
   });
