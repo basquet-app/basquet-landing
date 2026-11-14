@@ -1,6 +1,6 @@
 # Basquet landing page
 
-The marketing site for Basquet (basquet.app): what it is, how it works, this week's live baskets, and buttons into the web app. Next.js 16 and Tailwind v4, with the web app's tokens and components (copied from `basquet-web/src`, so they look identical).
+The marketing site for Basquet (basquet.trade): what it is, how it works, this week's live baskets, and buttons into the web app. Next.js 16 and Tailwind v4, with the web app's tokens and components (copied from `basquet-web/src`, so they look identical).
 
 ## Run it
 
@@ -29,7 +29,7 @@ Live baskets come from the backend (`NEXT_PUBLIC_API_URL`, refreshed every 5 min
 
 ## Deploy
 
-Railway, as another service in the Basquet project: build `npm run build`, start `npm run start` (it reads Railway's `PORT`). Set the variables above, then add the domain `basquet.app`; the web app moves to its own subdomain (for example `app.basquet.app`), which goes in `NEXT_PUBLIC_APP_URL`.
+Railway, as another service in the Basquet project: build `npm run build`, start `npm run start` (it reads Railway's `PORT`). Set the variables above, then add the domain `basquet.trade`; the web app moves to its own subdomain (for example `app.basquet.trade`), which goes in `NEXT_PUBLIC_APP_URL`.
 
 ## Commands
 
