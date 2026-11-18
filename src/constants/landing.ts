@@ -4,7 +4,7 @@ import type { IconName } from "@/constants/icons";
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "help@basquet.trade";
 
 // Last change to the Privacy policy, Terms or deletion page.
-export const LEGAL_UPDATED = "11 November 2026";
+export const LEGAL_UPDATED = "18 November 2026";
 
 // Where the build is posted, day by day.
 export const X_URL = "https://x.com/deeksharungta";

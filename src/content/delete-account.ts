@@ -24,7 +24,7 @@ export const DELETE_SECTIONS: LegalSection[] = [
   {
     title: "What’s deleted and what’s kept",
     items: [
-      "Deleted: your profile (name, @handle, photo, X handle, country), posts, reactions, follows, bookmarks, notifications and push tokens.",
+      "Deleted: your profile (name, @handle, photo, X handle, country), posts, reactions, follows, bookmarks, notifications, Ask conversations and push tokens.",
       "Kept: records of your trades, deposits and gifts, because the law requires us to keep financial records. They’re no longer linked to your name or email.",
       "Your wallet on Base stays yours.",
     ],

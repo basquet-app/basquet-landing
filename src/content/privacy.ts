@@ -12,7 +12,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       "Your wallet address on Base, created for you when you sign up.",
       "Your trades, deposits, gifts, recurring buys and balances.",
       "What you post, react to, follow, bookmark, report or block.",
-      "Questions you ask in Ask.",
+      "Your Ask conversations: the questions you ask and the answers, saved to your account so you can come back to them.",
       "A push notification token for your phone, if you allow notifications.",
       "Crash and error reports, without your name, email or messages.",
       "How you use the app (screens opened, buttons tapped), linked to your account ID.",
@@ -53,13 +53,14 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: "How long we keep it",
     paragraphs: [
-      "We keep your account data while you have an account. When you delete your account we remove your profile, posts, follows, bookmarks, notifications and devices. We keep records of trades, deposits and gifts for as long as the law requires.",
+      "We keep your account data while you have an account. Ask conversations are saved to your account until you delete them or your account. When you delete your account we remove your profile, posts, follows, bookmarks, notifications, devices and Ask conversations. We keep records of trades, deposits and gifts for as long as the law requires.",
     ],
   },
   {
     title: "Your choices",
     items: [
       "Delete your account in the app: Settings, Security, Delete account. You can also ask us by email.",
+      "Delete any Ask conversation from the Chats list in Ask on the web app.",
       "Turn notifications off at any time in Settings or on your phone.",
       `Ask us for a copy of your data, or to correct it, at ${SUPPORT_EMAIL}.`,
     ],
