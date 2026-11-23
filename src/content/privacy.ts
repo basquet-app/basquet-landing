@@ -7,7 +7,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     items: [
       "Your email address, to sign you in with a one-time code (handled by Privy). We keep your verified sign-in email to match gifts sent to it.",
       "The email address of anyone you send a gift to by email, so we can email them the gift and only they can claim it.",
-      "The name, @handle and photo you choose for your profile, and your X handle and photo if you connect X.",
+      "The name, @username and photo you choose for your profile, and your X username and photo if you connect X.",
       "The country you live in and whether you are a US person, because we can only offer trading outside the United States.",
       "Your wallet address on Base, created for you when you sign up.",
       "Your trades, deposits, gifts, recurring buys and balances.",
