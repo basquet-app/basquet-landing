@@ -41,7 +41,7 @@
   --stock-other: #3f413a;
   --on-stock: #0b0c09;
   --scrim: rgba(5, 6, 4, 0.62);
-  /* The landing's frosted haze: a silver light, a faint lime, and a dim floor. */
+  /* The landing's spotlight: a silver light from above, a faint lime floor and a dim halo. */
   --mist: rgba(232, 235, 222, 0.5);
   --mist-2: rgba(212, 243, 107, 0.14);
   --mist-3: rgba(255, 255, 255, 0.05);

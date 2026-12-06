@@ -36,17 +36,23 @@
   --text-intro--line-height: 30px;
   --text-intro-sm: 17px;
   --text-intro-sm--line-height: 26px;
+  --text-wordmark: 21vw;
+  --text-wordmark--line-height: 0.8;
+  --text-wordmark--letter-spacing: -0.06em;
+  --text-wordmark--font-weight: 700;
   --radius-band: 40px;
-  --container-landing: 1200px;
-}
+  --animate-float: float 8s ease-in-out infinite;
 
-/* The hero and closing frames: a soft light from the top right over the surface, like a lens catching the room. */
-@utility haze {
-  background:
-    radial-gradient(55% 65% at 80% 12%, var(--mist) 0%, transparent 62%),
-    radial-gradient(38% 48% at 66% 28%, var(--mist-2) 0%, transparent 72%),
-    radial-gradient(60% 55% at 12% 100%, var(--mist-3) 0%, transparent 70%),
-    var(--surface);
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  --container-landing: 1200px;
 }
 
 /* Film grain over a surface; content inside sits above it with relative z-10. */
@@ -63,3 +69,23 @@
     mix-blend-mode: overlay;
   }
 }
+
+/* The pins' look: one cool spotlight from straight above on near black, fading out long before the edges, colour kept to a hint. */
+@utility spotlight {
+  background:
+    radial-gradient(50% 42% at 50% 0%, var(--mist-3) 0%, transparent 100%),
+    radial-gradient(34% 30% at 50% 4%, var(--mist) 0%, transparent 70%),
+    radial-gradient(70% 50% at 50% 100%, var(--mist-2) 0%, transparent 75%),
+    var(--canvas);
+}
+
+/* Faint square grid behind a section, fading out towards its edges. */
+@utility grid-lines {
+  background-image:
+    linear-gradient(var(--glass-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 40%, black 0%, transparent 100%);
+  mask-image: radial-gradient(60% 60% at 50% 40%, black 0%, transparent 100%);
+}
+

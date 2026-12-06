@@ -13,14 +13,24 @@ export const X_URL = "https://x.com/deeksharungta";
 export const TESTFLIGHT_URL = "https://testflight.apple.com/join/qjH9WjCV";
 
 export const NAV_LINKS = [
-  { label: "How it works", href: "/#how-it-works" },
+  { label: "Features", href: "/#features" },
   { label: "FAQ", href: "/#faq" },
 ];
 
-export const STEPS: { icon: IconName; title: string; text: string }[] = [
-  { icon: "basket", title: "Pick a basket", text: "Pick one of ours or one made by people you follow, and see what’s inside before you buy." },
-  { icon: "zap", title: "Buy from $5", text: "One tap, no broker account. We pay the network fees, on the web or on your iPhone." },
-  { icon: "gift", title: "Share or gift it", text: "Post why you bought it, or send a basket to a friend as a gift." },
+// The numbers row: facts true of every account, no user counts.
+export const STATS = [
+  { value: "$5", label: "buys your first basket" },
+  { value: "$0", label: "network fees, paid by Basquet" },
+  { value: "1 tap", label: "buys every stock in a basket" },
+  { value: "7 days", label: "a week, even when Nasdaq is closed" },
+];
+
+// Around the phone: what comes after the first buy, two on each side.
+export const AROUND_PHONE: { icon: IconName; title: string; text: string }[] = [
+  { icon: "repeat", title: "Recurring buys", text: "The same basket every week or month, from $5." },
+  { icon: "sliders", title: "Rebalance", text: "One tap puts a basket back to its target weights." },
+  { icon: "lock", title: "No seed phrase", text: "Sign in with email, Apple or Google. We set up your wallet." },
+  { icon: "swap", title: "Sell any time", text: "A whole basket or one stock. The cash goes back to your balance." },
 ];
 
 // The small print beside the headline: true of every account.
@@ -32,7 +42,7 @@ export const PROMISES = [
 
 export const FAQ = [
   { q: "What is a tokenized stock?", a: "A token on Base that follows the price of one share and is backed by the real share. We buy them for you and show them like any other holding." },
-  { q: "Do I need a crypto wallet?", a: "No. Sign in with email and we set up a wallet for you. There’s no seed phrase to write down." },
+  { q: "Do I need a crypto wallet?", a: "No. Sign in with email, Apple or Google and we set up a wallet for you. There’s no seed phrase to write down." },
   { q: "How much does it cost?", a: "Baskets start at $5. We pay the network fees on every buy, sell and gift." },
   { q: "Is Basquet financial advice?", a: "No. Baskets, the feed and Ask help you look around, and you decide what to buy. Investing involves risk." },
 ];
@@ -43,7 +53,7 @@ export const FOOTER_LINKS: { label: string; path?: string; href?: string }[] = [
   { label: "Learn", path: "/learn" },
   { label: "Ask", path: "/ask" },
   { label: "Open the web app", path: "/" },
-  { label: "iPhone beta", href: TESTFLIGHT_URL },
+  { label: "iPhone app", href: TESTFLIGHT_URL },
   { label: "X", href: X_URL },
 ];
 

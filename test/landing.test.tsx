@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { ClosingFrame } from "@/features/landing/ClosingFrame";
 import { FaqSection } from "@/features/landing/FaqSection";
 import { Hero } from "@/features/landing/Hero";
-import { Steps } from "@/features/landing/Steps";
+import { AroundPhone } from "@/features/landing/AroundPhone";
+import { Features } from "@/features/landing/Features";
+import { Stats } from "@/features/landing/Stats";
 import { TESTFLIGHT_URL } from "@/constants/landing";
 import { track } from "@/lib/observability/analytics";
 
@@ -21,9 +23,20 @@ describe("landing page", () => {
     expect(screen.getByAltText(/Basquet iPhone app/)).toBeInTheDocument();
   });
 
-  it("explains it in three steps", () => {
-    render(<Steps />);
-    expect(screen.getAllByRole("listitem").map((li) => li.querySelector("h3")?.textContent)).toEqual(["Pick a basket", "Buy from $5", "Share or gift it"]);
+  it("states four facts and no user counts", () => {
+    render(<Stats />);
+    expect(screen.getAllByRole("definition").map((d) => d.textContent)).toEqual(["$5", "$0", "1 tap", "7 days"]);
+  });
+
+  it("shows five features, each with its own card", () => {
+    render(<Features />);
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Buy a whole basket", "Send it as a gift", "Build your own", "Open on weekends", "Ask about anything"]);
+  });
+
+  it("puts four features around the iPhone app", () => {
+    render(<AroundPhone />);
+    expect(screen.getByAltText(/Basquet iPhone app/)).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
   });
 
   it("answers the first two questions open, the rest folded", () => {

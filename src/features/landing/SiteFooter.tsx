@@ -36,6 +36,8 @@ export function SiteFooter() {
         <span className="max-w-3xl">{LEGAL}</span>
         <span className="flex-none">© 2026 Basquet</span>
       </div>
+      {/* The name across the bottom, fading into the page. */}
+      <p aria-hidden className="pointer-events-none overflow-hidden bg-linear-to-b from-glass-3 to-transparent bg-clip-text text-center text-wordmark text-transparent select-none">basquet</p>
     </footer>
   );
 }
