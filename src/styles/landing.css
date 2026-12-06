@@ -36,20 +36,8 @@
   --text-intro--line-height: 30px;
   --text-intro-sm: 17px;
   --text-intro-sm--line-height: 26px;
-  --text-share: 52px;
-  --text-share--line-height: 52px;
-  --text-share--letter-spacing: -0.045em;
-  --text-share--font-weight: 600;
   --radius-band: 40px;
   --container-landing: 1200px;
-}
-
-/* Sideways carousels scroll by swipe, like the app; no scrollbar track under them. */
-@utility scrollbar-none {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 /* The hero and closing frames: a soft light from the top right over the surface, like a lens catching the room. */
@@ -74,10 +62,4 @@
     opacity: 0.16;
     mix-blend-mode: overlay;
   }
-}
-
-/* A hairline that fades out, joining a floating callout to the point it marks. */
-@utility callout-line {
-  width: 1px;
-  background: linear-gradient(to bottom, var(--glass-3), transparent);
 }

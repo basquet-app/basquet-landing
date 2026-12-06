@@ -4,8 +4,6 @@ const trim = (url: string) => url.replace(/\/$/, "");
 export const SITE_URL = trim(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3200");
 // The web app every call to action opens.
 export const APP_URL = trim(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3100");
-// The backend, for this week's live baskets.
-export const API_URL = trim(process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000");
 
 // Observability: each is off when its key is unset.
 export const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN ?? "";

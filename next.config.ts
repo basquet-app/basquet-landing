@@ -3,13 +3,6 @@ import type { NextConfig } from "next";
 import { APP_URL } from "./src/constants/env";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "randomuser.me", pathname: "/api/portraits/**" },
-      { protocol: "https", hostname: "api.coinbase.com", pathname: "/v1/tokenized-stocks/images/**" },
-      { protocol: "https", hostname: "metadata.coinbase.com", pathname: "/equity_icons/**" },
-    ],
-  },
   // basquet.trade links from before the web app moved to its own domain (shares, gifts, profiles) keep working.
   async redirects() {
     return ["/baskets", "/baskets/:path*", "/gift/:path*", "/people/:path*"].map((source) => ({ source, destination: `${APP_URL}${source}`, permanent: false }));

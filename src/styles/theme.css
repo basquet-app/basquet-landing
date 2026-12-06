@@ -18,14 +18,6 @@
 }
 
 @theme {
-  --text-mega: 248px;
-  --text-mega--line-height: 1;
-  --text-mega--letter-spacing: -0.07em;
-  --text-mega--font-weight: 600;
-  --text-mega-sm: 120px;
-  --text-mega-sm--line-height: 1;
-  --text-mega-sm--letter-spacing: -0.07em;
-  --text-mega-sm--font-weight: 600;
   --text-amount: 56px;
   --text-amount--line-height: 60px;
   --text-amount--letter-spacing: -0.04em;
