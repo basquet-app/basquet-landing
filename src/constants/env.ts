@@ -11,3 +11,5 @@ export const APP_ENV = process.env.NEXT_PUBLIC_APP_ENV || "development";
 export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "";
 // Same-origin by default (the /ingest rewrite), so ad blockers don't drop events.
 export const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "/ingest";
+// Basquet's public API, for live prices and basket returns.
+export const API_URL = trim(process.env.NEXT_PUBLIC_API_URL || "https://api.basquet.trade");

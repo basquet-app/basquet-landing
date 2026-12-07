@@ -1,41 +1,36 @@
-import { StockLogo } from "@/components/market/StockLogo";
+import { buttonClasses } from "@/components/ui/button-styles";
+import { BasketRow } from "../app/BasketRow";
+import { Delta } from "../app/Delta";
+import { DetailRows } from "../app/DetailRows";
+import { OrderSplit } from "../app/OrderSplit";
+import { Notice } from "./Notice";
 import { UiCard } from "./UiCard";
 
 const ROWS = [
-  { ticker: "SPCX", weight: 40, bar: "w-2/5", amount: "$2.00" },
-  { ticker: "TSLA", weight: 35, bar: "w-7/20", amount: "$1.75" },
-  { ticker: "MSTR", weight: 25, bar: "w-1/4", amount: "$1.25" },
+  { ticker: "SPCX", weight: 40 },
+  { ticker: "TSLA", weight: 35 },
+  { ticker: "MSTR", weight: 25 },
 ];
 
-// The buy panel for Moonshots: the basket, how $5 splits across its stocks with a bar for each weight, and the button.
-export function SplitVisual() {
+// The basket page's buy panel for Moonshots, as in the app: how $5 splits across its stocks, then Buy. `full` adds the
+// fee and total rows; `scene` adds the basket on top and the Bought notice that follows.
+export function SplitVisual({ full, scene }: { full?: boolean; scene?: boolean }) {
   return (
-    <UiCard>
-      <div className="flex items-center justify-between">
-        <span className="text-small font-semibold">Moonshots</span>
-        <span className="text-small font-semibold tabular-nums">$5.00</span>
-      </div>
-      <ul className="mt-3 flex flex-col gap-2.5">
-        {ROWS.map((r) => (
-          <li key={r.ticker} className="flex items-center gap-2.5">
-            <StockLogo ticker={r.ticker} className="size-6" />
-            <span className="flex-1">
-              <span className="flex justify-between text-caption">
-                <span className="font-semibold">{r.ticker}</span>
-                <span className="text-ink-2 tabular-nums">{r.amount}</span>
-              </span>
-              <span className="mt-1 block h-1 rounded-full bg-glass-3">
-                <span className={`block h-full rounded-full bg-lime ${r.bar}`} />
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 flex justify-between border-t border-line pt-2.5 text-caption text-ink-2">
-        <span>Network fee</span>
-        <span className="text-ink">$0.00</span>
-      </p>
-      <div className="mt-3 flex h-9 items-center justify-center rounded-full bg-lime text-small font-semibold text-on-lime">Buy $5</div>
-    </UiCard>
+    <div className="relative w-full max-w-80">
+      <UiCard className="flex flex-col gap-3">
+        {scene ? <BasketRow name="Moonshots" tickers={["SPCX", "TSLA", "MSTR"]} sub="3 stocks" end={<Delta value={4.24} period="1Y" />} className="pb-1" /> : null}
+        <OrderSplit amount={5} rows={ROWS} />
+        {full ? (
+          <DetailRows
+            rows={[
+              { label: "Network fee", value: "$0.00 · paid by Basquet" },
+              { label: "Total", value: "$5.00" },
+            ]}
+          />
+        ) : null}
+        <span className={buttonClasses({ size: full ? "lg" : "md", block: true })}>Buy for $5</span>
+      </UiCard>
+      {scene ? <Notice title="Bought Moonshots" text="3 stocks · $5.00" className="-top-9 -right-6 [--play-from:6%] [--play-to:20%]" /> : null}
+    </div>
   );
 }

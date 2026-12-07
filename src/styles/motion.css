@@ -1,0 +1,68 @@
+/* Scroll and hover motion for the landing page. Everything here switches off for people who turn motion off, and the
+   scroll-linked parts only run where the browser supports them; elsewhere the finished state just shows. */
+/* Plays a keyframe (--play, rise by default) as the element scrolls up into view, between --play-from and --play-to of
+   its trip across the screen, so items in a tile can follow one another. */
+@utility play {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: var(--play, rise) linear both;
+      animation-timeline: view();
+      animation-range: cover var(--play-from, 10%) cover var(--play-to, 32%);
+    }
+  }
+}
+
+/* A bar filling from its left end (pair with origin-left). */
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* A dot or card popping into place. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* A row sliding in from the left. */
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+/* A slider knob travelling to its spot from --from-x. */
+@keyframes knob {
+  from {
+    transform: translateX(var(--from-x));
+  }
+}
+
+/* A soft light that follows the pointer across a card (HoverCard sets --x and --y). */
+@utility spotlight {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / 0.07), transparent 70%);
+  }
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+/* A slight 3D lean toward the pointer (HoverCard sets --rx and --ry), only with a real pointer. */
+@utility lean {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.4s var(--ease-snappy);
+  }
+}

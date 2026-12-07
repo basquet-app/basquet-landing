@@ -15,12 +15,12 @@ describe("landing page", () => {
     expect(screen.getByRole("link", { name: "Open the web app" })).toHaveAttribute("href", "http://localhost:3100/baskets");
     expect(screen.getByRole("link", { name: "Get the iPhone app" })).toHaveAttribute("href", TESTFLIGHT_URL);
     expect(screen.queryByRole("link", { name: /sign in|start with/i })).not.toBeInTheDocument();
-    expect(screen.getByAltText(/Home in the Basquet web app/)).toBeInTheDocument();
+    expect(screen.getByAltText(/AI Software basket in the Basquet web app/)).toBeInTheDocument();
   });
 
   it("lists the sections down the side menu, with the two ways in", () => {
     render(<SideNav />);
-    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Overview", "Features", "iPhone app", "FAQ"]);
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Overview", "iPhone app", "Features", "Social", "FAQ"]);
     expect(screen.getByRole("link", { name: "Get the iPhone app" })).toHaveAttribute("target", "_blank");
   });
 

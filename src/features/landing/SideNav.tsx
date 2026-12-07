@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { NAV_LINKS } from "@/constants/landing";
-import { cn } from "@/lib/cn";
 import { GetTheApps } from "./GetTheApps";
+import { SectionLinks } from "./SectionLinks";
 
 // Desktop only: a narrow column with the logo and the sections, like a docs site, and the two ways in at the bottom.
 export function SideNav() {
@@ -13,15 +12,7 @@ export function SideNav() {
           <Logo size="sm" />
         </Link>
         <nav aria-label="Sections">
-          <ul className="flex flex-col">
-            {NAV_LINKS.map((l, i) => (
-              <li key={l.href}>
-                <a href={l.href} className={cn("focus-ring block rounded-sm py-0.75 text-lead transition-colors hover:text-ink", i === 0 ? "text-ink" : "text-ink-2")}>
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SectionLinks />
         </nav>
       </div>
       <GetTheApps where="side" stacked />

@@ -15,14 +15,7 @@ export function Hero() {
     <section className="pt-12 pb-16 lg:pt-16 lg:pb-24">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
         <div className="flex flex-col items-start text-left">
-          <p className="flex items-center gap-2.5 text-small text-ink-2 motion-safe:animate-rise">
-            <span aria-hidden className="relative flex size-2 flex-none">
-              <span className="absolute inset-0 animate-ping rounded-full bg-lime opacity-60 motion-reduce:hidden" />
-              <span className="relative size-2 rounded-full bg-lime" />
-            </span>
-            Live on Base, for everyone outside the US
-          </p>
-          <h1 className="mt-5 text-x-hero text-balance lg:text-headline">
+          <h1 className="text-x-hero text-balance lg:text-headline">
             {LINES.map((line, l) => (
               <span key={line.join(" ")} className="block">
                 {line.map((w, i) => (

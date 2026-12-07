@@ -11,7 +11,7 @@ export function BrowserShot() {
         <span className="size-2.5 rounded-full bg-glass-3" />
         <span className="mx-auto rounded-full bg-glass-2 px-3 py-0.5 text-caption text-ink-3">app.basquet.trade</span>
       </div>
-      <Image src="/screens/web-home.jpg" alt="Home in the Basquet web app: your balance and its chart, your baskets, live trades and trending baskets" width={800} height={461} priority sizes="(min-width: 1024px) 760px, 100vw" className="block h-auto w-full" />
+      <Image src="/screens/web-basket.jpg" alt="The AI Software basket in the Basquet web app: its chart, the stocks inside, and a $5 buy split across them" width={1920} height={1106} priority sizes="(min-width: 1024px) 760px, 100vw" className="block h-auto w-full" />
     </figure>
   );
 }

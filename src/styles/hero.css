@@ -1,0 +1,76 @@
+/* The hero basket, on one 7-second loop: a logo appears above the card (--from-x, --from-y), hovers, drops into its row,
+   stays, then fades before the loop starts again. */
+@keyframes land {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(1.2);
+  }
+  10% {
+    opacity: 1;
+  }
+  26% {
+    transform: translate(var(--from-x), calc(var(--from-y) + 8px)) scale(1.2);
+  }
+  42%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* A row's name, bar and amount slide in once its logo has landed. */
+@keyframes fill {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  48%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The total and the button light up once every stock is in, the button with one small pulse. */
+@keyframes ready {
+  0%,
+  56% {
+    opacity: 0.3;
+    transform: none;
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  68%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+/* A faint logo floating gently in place. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+

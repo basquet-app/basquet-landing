@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { TILES } from "@/constants/landing";
+import { HoverCard } from "./HoverCard";
 import { Section } from "./Section";
 import { Title } from "./Title";
 import { AskVisual } from "./tiles/AskVisual";
@@ -10,7 +11,7 @@ import { WeekendVisual } from "./tiles/WeekendVisual";
 import { WeightsVisual } from "./tiles/WeightsVisual";
 
 const PICTURES: Record<(typeof TILES)[number]["key"], ReactNode> = {
-  split: <SplitVisual />,
+  split: <SplitVisual scene />,
   weights: <WeightsVisual />,
   gift: <GiftVisual />,
   recurring: <RecurringVisual />,
@@ -35,11 +36,12 @@ export function FeatureTiles() {
       <ol className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-12">
         {TILES.map((t, i) => (
           <li key={t.key} className="contents">
-            {/* The card sits in the middle of its tile and lifts a little on hover. */}
-            <div aria-hidden className={`reveal group relative h-72 overflow-hidden rounded-lg bg-tile ${PLACES[i].picture}`}>
-              <div className="absolute inset-0 flex items-center justify-center p-6 transition-transform duration-500 ease-snappy group-hover:-translate-y-1.5 motion-reduce:transition-none">
-                {PICTURES[t.key]}
-              </div>
+            {/* The app screen sits in the middle of its tile at the app's own width, a little smaller on desktop, plays as it
+                scrolls in, and leans toward the pointer. */}
+            <div aria-hidden className={`reveal relative h-96 overflow-clip lg:h-72 rounded-lg bg-tile ${PLACES[i].picture}`}>
+              <HoverCard className="flex h-full items-center justify-center rounded-lg p-6">
+                <div className="flex w-80 flex-none scale-[0.85] justify-center lg:scale-[0.72]">{PICTURES[t.key]}</div>
+              </HoverCard>
             </div>
             <div className={`reveal mb-8 flex flex-col gap-1 self-end lg:mb-0 ${PLACES[i].words}`}>
               <span className="text-small text-ink-2 tabular-nums">{String(i + 1).padStart(2, "0")}</span>

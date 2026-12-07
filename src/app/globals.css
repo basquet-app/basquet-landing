@@ -4,6 +4,8 @@
 @import "../styles/utilities.css";
 @import "../styles/layout.css";
 @import "../styles/landing.css";
+@import "../styles/hero.css";
+@import "../styles/motion.css";
 
 @layer base {
   html {

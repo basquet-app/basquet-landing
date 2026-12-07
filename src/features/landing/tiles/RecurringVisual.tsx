@@ -1,35 +1,34 @@
-import { StockLogo } from "@/components/market/StockLogo";
+import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/cn";
+import { BasketRow } from "../app/BasketRow";
+import { Segmented } from "../app/Segmented";
+import { STAGGER } from "./stagger";
 import { UiCard } from "./UiCard";
 
-const NEXT = ["Mon 7 Dec", "Mon 14 Dec", "Mon 21 Dec"];
+const RUNS = [
+  { day: "Mon, Dec 8", state: "Bought", done: true },
+  { day: "Mon, Dec 15", state: "Next" },
+  { day: "Mon, Dec 22", state: "$25.00" },
+];
 
-// A weekly buy as the app lists it: the basket and amount, when the next one runs, then the Mondays after it.
+// A weekly buy of Moonshots, as in the app: the basket and amount, How often on Weekly, and the buys it has done and will do.
 export function RecurringVisual() {
   return (
-    <UiCard>
-      <div className="flex items-center gap-2.5">
-        <span className="flex -space-x-2">
-          {["NVDA", "AVGO", "AMD"].map((t) => (
-            <StockLogo key={t} ticker={t} className="size-6 ring-2 ring-tile-2" />
-          ))}
-        </span>
-        <span className="flex-1 text-small font-semibold">AI Chips</span>
-        <span className="text-small font-semibold tabular-nums">$25</span>
-      </div>
-      <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-lime/15 px-2.5 py-1 text-caption font-medium whitespace-nowrap text-lime">
-        <span className="size-1.5 rounded-full bg-lime" />
-        Weekly · next in 2 days
-      </p>
-      <ul className="mt-3 flex flex-col">
-        {NEXT.map((d, i) => (
-          <li key={d} className="flex items-center gap-3 py-1.5 text-caption">
-            <span className={`size-2 rounded-full ring-2 ${i === 0 ? "bg-lime ring-lime/25" : "bg-glass-3 ring-transparent"}`} />
-            <span className={`flex-1 ${i === 0 ? "text-ink" : "text-ink-2"}`}>{d}</span>
-            <span className="text-ink-2 tabular-nums">$25</span>
+    <UiCard className="flex flex-col gap-3">
+      <BasketRow name="Moonshots" tickers={["SPCX", "TSLA", "MSTR"]} sub="Every Monday" end={<span className="text-display">$25</span>} />
+      <Segmented options={["One time", "Weekly", "Monthly"]} picked="Weekly" />
+      <ul className="flex flex-col rounded-md bg-glass-2 px-4 shadow-hairline">
+        {RUNS.map((r, i) => (
+          <li key={r.day} className={cn("play flex items-center gap-2.5 py-2.5 text-control [--play:slide] not-first:border-t not-first:border-line", STAGGER[i * 2])}>
+            <span className={cn("grid size-6 place-items-center rounded-full", r.done ? "bg-lime text-on-lime" : "bg-glass-2 text-ink-2")}>
+              <Icon name={r.done ? "check" : "repeat"} size={12} strokeWidth={2.5} />
+            </span>
+            <span className="flex-1">{r.day}</span>
+            <span className={cn("tabular-nums", r.done ? "font-semibold text-lime" : "text-ink-2")}>{r.state}</span>
           </li>
         ))}
       </ul>
-      <div className="mt-2 flex h-9 items-center justify-center rounded-full bg-glass-2 text-small font-semibold">Pause</div>
+      <p className="text-center text-small text-ink-2">Pause or cancel any time.</p>
     </UiCard>
   );
 }

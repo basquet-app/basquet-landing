@@ -14,8 +14,9 @@ export const TESTFLIGHT_URL = "https://testflight.apple.com/join/qjH9WjCV";
 
 export const NAV_LINKS = [
   { label: "Overview", href: "/#top" },
-  { label: "Features", href: "/#features" },
   { label: "iPhone app", href: "/#iphone" },
+  { label: "Features", href: "/#features" },
+  { label: "Social", href: "/#social" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -86,3 +87,10 @@ export const LEGAL_LINKS = [
 
 export const LEGAL =
   "Investing involves risk, including loss of the money you put in. Past returns don’t guarantee future results. Nothing on Basquet is financial advice. Tokenized stocks aren’t available in every country, including the United States.";
+
+// How it works, step by step; the phone beside the steps shows each one as you scroll.
+export const STEPS = [
+  { key: "pick", title: "Pick an idea", text: "AI chips, moonshots, the companies you use every day. Each basket holds a few stocks around one idea." },
+  { key: "buy", title: "Buy it for $5", text: "One tap splits your money across every stock inside. We pay the network fee." },
+  { key: "hold", title: "Hold it, or sell any time", text: "The stocks land in your own wallet. Add more, sell some or sell it all, any day of the week." },
+] as const;
