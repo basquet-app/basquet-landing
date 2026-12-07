@@ -1,13 +1,5 @@
-/* Marketing type sizes from the landing design (lp-desktop / lp-mobile). */
+/* Marketing type sizes. The x- sizes follow the editorial landing layout: a 48px hero, 30px section titles, 12px notes. */
 @theme {
-  --text-hero: 92px;
-  --text-hero--line-height: 90px;
-  --text-hero--letter-spacing: -0.05em;
-  --text-hero--font-weight: 600;
-  --text-hero-sm: 52px;
-  --text-hero-sm--line-height: 54px;
-  --text-hero-sm--letter-spacing: -0.045em;
-  --text-hero-sm--font-weight: 600;
   --text-headline: 60px;
   --text-headline--line-height: 62px;
   --text-headline--letter-spacing: -0.045em;
@@ -16,76 +8,152 @@
   --text-headline-sm--line-height: 40px;
   --text-headline-sm--letter-spacing: -0.04em;
   --text-headline-sm--font-weight: 600;
-  --text-band: 64px;
-  --text-band--line-height: 64px;
-  --text-band--letter-spacing: -0.05em;
-  --text-band--font-weight: 600;
-  --text-band-sm: 40px;
-  --text-band-sm--line-height: 42px;
-  --text-band-sm--letter-spacing: -0.045em;
-  --text-band-sm--font-weight: 600;
-  --text-tile: 30px;
-  --text-tile--line-height: 36px;
-  --text-tile--letter-spacing: -0.03em;
-  --text-tile--font-weight: 600;
   --text-tile-sm: 24px;
   --text-tile-sm--line-height: 30px;
   --text-tile-sm--letter-spacing: -0.025em;
   --text-tile-sm--font-weight: 600;
   --text-intro: 20px;
   --text-intro--line-height: 30px;
-  --text-intro-sm: 17px;
-  --text-intro-sm--line-height: 26px;
-  --text-wordmark: 21vw;
-  --text-wordmark--line-height: 0.8;
-  --text-wordmark--letter-spacing: -0.06em;
-  --text-wordmark--font-weight: 700;
-  --radius-band: 40px;
-  --animate-float: float 8s ease-in-out infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-14px);
-    }
-  }
-  --container-landing: 1200px;
+  --text-x-hero: 48px;
+  --text-x-hero--line-height: 52px;
+  --text-x-hero--letter-spacing: -0.025em;
+  --text-x-hero--font-weight: 500;
+  --text-x-head: 30px;
+  --text-x-head--line-height: 34px;
+  --text-x-head--letter-spacing: -0.02em;
+  --text-x-head--font-weight: 500;
+  --text-x-note: 12px;
+  --text-x-note--line-height: 20px;
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 0.9s var(--ease-snappy) both;
+  --animate-land: land 7s var(--ease-snappy) infinite both;
+  --animate-fill: fill 7s var(--ease-snappy) infinite both;
+  --animate-ready: ready 7s var(--ease-snappy) infinite both;
+  --animate-drift: drift 6s ease-in-out infinite;
 }
 
-/* Film grain over a surface; content inside sits above it with relative z-10. */
-@utility grain {
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    border-radius: inherit;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    opacity: 0.16;
-    mix-blend-mode: overlay;
+/* Comes up into place from a little lower, a little blurred and transparent. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
   }
 }
 
-/* The pins' look: one cool spotlight from straight above on near black, fading out long before the edges, colour kept to a hint. */
-@utility spotlight {
-  background:
-    radial-gradient(50% 42% at 50% 0%, var(--mist-3) 0%, transparent 100%),
-    radial-gradient(34% 30% at 50% 4%, var(--mist) 0%, transparent 70%),
-    radial-gradient(70% 50% at 50% 100%, var(--mist-2) 0%, transparent 75%),
-    var(--canvas);
+/* Rises in as it scrolls into view, tied to the scroll itself; browsers without scroll-linked animation, and people who
+   turn motion off, just see it. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
 }
 
-/* Faint square grid behind a section, fading out towards its edges. */
-@utility grid-lines {
-  background-image:
-    linear-gradient(var(--glass-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--glass-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(60% 60% at 50% 40%, black 0%, transparent 100%);
-  mask-image: radial-gradient(60% 60% at 50% 40%, black 0%, transparent 100%);
+/* Tipped back like a screen on a desk, flattening as it scrolls up into view. */
+@keyframes flatten {
+  from {
+    transform: rotateX(18deg) scale(0.94);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The hero picture's tilt, tied to the scroll; browsers without scroll-linked animation, and people who turn motion off,
+   just see it flat. */
+@utility tilt-in {
+  transform-origin: 50% 100%;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: flatten linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+/* The hero basket, on one 7-second loop: a logo appears above the card (--from-x, --from-y), hovers, drops into its row,
+   stays, then fades before the loop starts again. */
+@keyframes land {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(1.2);
+  }
+  10% {
+    opacity: 1;
+  }
+  26% {
+    transform: translate(var(--from-x), calc(var(--from-y) + 8px)) scale(1.2);
+  }
+  42%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* A row's name, bar and amount slide in once its logo has landed. */
+@keyframes fill {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  48%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The total and the button light up once every stock is in, the button with one small pulse. */
+@keyframes ready {
+  0%,
+  56% {
+    opacity: 0.3;
+    transform: none;
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  68%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+/* A faint logo floating gently in place. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 

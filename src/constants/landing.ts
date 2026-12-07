@@ -13,25 +13,46 @@ export const X_URL = "https://x.com/deeksharungta";
 export const TESTFLIGHT_URL = "https://testflight.apple.com/join/qjH9WjCV";
 
 export const NAV_LINKS = [
+  { label: "Overview", href: "/#top" },
   { label: "Features", href: "/#features" },
+  { label: "iPhone app", href: "/#iphone" },
   { label: "FAQ", href: "/#faq" },
 ];
 
-// The numbers row: facts true of every account, no user counts.
-export const STATS = [
-  { value: "$5", label: "buys your first basket" },
-  { value: "$0", label: "network fees, paid by Basquet" },
-  { value: "1 tap", label: "buys every stock in a basket" },
-  { value: "7 days", label: "a week, even when Nasdaq is closed" },
+// Beside the phone, as rows: facts true of every account.
+export const FACTS: { icon: IconName; title: string }[] = [
+  { icon: "zap", title: "No network fees¹" },
+  { icon: "swap", title: "Sell any time" },
+  { icon: "sun", title: "Open on weekends²" },
 ];
 
-// Around the phone: what comes after the first buy, two on each side.
-export const AROUND_PHONE: { icon: IconName; title: string; text: string }[] = [
-  { icon: "repeat", title: "Recurring buys", text: "The same basket every week or month, from $5." },
-  { icon: "sliders", title: "Rebalance", text: "One tap puts a basket back to its target weights." },
-  { icon: "lock", title: "No seed phrase", text: "Sign in with email, Apple or Google. We set up your wallet." },
-  { icon: "swap", title: "Sell any time", text: "A whole basket or one stock. The cash goes back to your balance." },
+// Real baskets from the app (Dec 6, 2026): how many stocks each holds, and the first few of them.
+export const BASKETS = [
+  { name: "AI Chips", count: 4, tickers: ["NVDA", "AVGO", "AMD", "MU"] },
+  { name: "Moonshots", count: 3, tickers: ["SPCX", "TSLA", "MSTR"] },
+  { name: "AI Cloud", count: 4, tickers: ["MSFT", "GOOGL", "AMZN", "SNDK"] },
+  { name: "Big Tech", count: 6, tickers: ["AAPL", "MSFT", "GOOGL", "AMZN"] },
+  { name: "AI Software", count: 4, tickers: ["ANT", "PLTR", "MSFT", "ORCL"] },
+  { name: "Screen Time", count: 3, tickers: ["NFLX", "META", "GOOGL"] },
+  { name: "Crypto Economy", count: 2, tickers: ["CRCL", "MSTR"] },
+  { name: "Health & Pharma", count: 3, tickers: ["LLY", "HIMS", "MRNA"] },
 ];
+
+export const FOOTNOTES = [
+  "Basquet pays the Base network fee on every buy, sell and gift. A basket made by someone else includes their small creator fee, shown before you buy.",
+  "Stocks on Base trade every day, including when US markets are closed. Prices can move more while markets are shut.",
+  "Tokenized stocks follow the price of a share and are backed by it, but they aren’t the share itself and may not carry rights like voting.",
+];
+
+// The numbered tiles, in order; each tile's picture is chosen by its key.
+export const TILES = [
+  { key: "split", title: "Buy a whole basket", text: "Your money is split across every stock and bought in one go." },
+  { key: "weights", title: "Build your own", text: "Pick the stocks, set the weights and share it. Earn a small fee when others buy it." },
+  { key: "gift", title: "Send it as a gift", text: "To a username, an email or as a link. They claim it in one tap." },
+  { key: "recurring", title: "Recurring buys", text: "The same basket every week or month, from $5. Pause any time." },
+  { key: "ask", title: "Ask anything", text: "Ask about a basket or a stock in plain words. It explains, and you decide." },
+  { key: "weekend", title: "Open on weekends", text: "Stocks on Base trade every day, so you can buy on a Saturday." },
+] as const;
 
 // The small print beside the headline: true of every account.
 export const PROMISES = [

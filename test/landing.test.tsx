@@ -1,11 +1,11 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ClosingFrame } from "@/features/landing/ClosingFrame";
+import { Baskets } from "@/features/landing/Baskets";
+import { BuiltFor } from "@/features/landing/BuiltFor";
 import { FaqSection } from "@/features/landing/FaqSection";
+import { FeatureTiles } from "@/features/landing/FeatureTiles";
 import { Hero } from "@/features/landing/Hero";
-import { AroundPhone } from "@/features/landing/AroundPhone";
-import { Features } from "@/features/landing/Features";
-import { Stats } from "@/features/landing/Stats";
+import { SideNav } from "@/features/landing/SideNav";
 import { TESTFLIGHT_URL } from "@/constants/landing";
 import { track } from "@/lib/observability/analytics";
 
@@ -15,39 +15,39 @@ describe("landing page", () => {
     expect(screen.getByRole("link", { name: "Open the web app" })).toHaveAttribute("href", "http://localhost:3100/baskets");
     expect(screen.getByRole("link", { name: "Get the iPhone app" })).toHaveAttribute("href", TESTFLIGHT_URL);
     expect(screen.queryByRole("link", { name: /sign in|start with/i })).not.toBeInTheDocument();
+    expect(screen.getByAltText(/Home in the Basquet web app/)).toBeInTheDocument();
   });
 
-  it("shows both apps on the same basket", () => {
-    render(<Hero />);
-    expect(screen.getByAltText(/Basquet web app/)).toBeInTheDocument();
-    expect(screen.getByAltText(/Basquet iPhone app/)).toBeInTheDocument();
-  });
-
-  it("states four facts and no user counts", () => {
-    render(<Stats />);
-    expect(screen.getAllByRole("definition").map((d) => d.textContent)).toEqual(["$5", "$0", "1 tap", "7 days"]);
-  });
-
-  it("shows five features, each with its own card", () => {
-    render(<Features />);
-    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Buy a whole basket", "Send it as a gift", "Build your own", "Open on weekends", "Ask about anything"]);
-  });
-
-  it("puts four features around the iPhone app", () => {
-    render(<AroundPhone />);
-    expect(screen.getByAltText(/Basquet iPhone app/)).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
-  });
-
-  it("answers the first two questions open, the rest folded", () => {
-    const { container } = render(<FaqSection />);
-    expect([...container.querySelectorAll("details")].map((d) => d.open)).toEqual([true, true, false, false]);
-  });
-
-  it("ends with the same two ways in", () => {
-    render(<ClosingFrame />);
-    expect(screen.getByRole("link", { name: "Open the web app" })).toHaveAttribute("href", "http://localhost:3100/baskets");
+  it("lists the sections down the side menu, with the two ways in", () => {
+    render(<SideNav />);
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Overview", "Features", "iPhone app", "FAQ"]);
     expect(screen.getByRole("link", { name: "Get the iPhone app" })).toHaveAttribute("target", "_blank");
+  });
+
+  it("puts the iPhone app beside three facts", () => {
+    render(<BuiltFor />);
+    expect(screen.getByAltText(/Basquet iPhone app/)).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+  });
+
+  it("shows real baskets with how many stocks each holds", () => {
+    render(<Baskets />);
+    expect(screen.getByText("Big Tech")).toBeInTheDocument();
+    expect(screen.getByText("6 stocks · from $5")).toBeInTheDocument();
+  });
+
+  it("numbers six feature tiles, 01 to 06", () => {
+    render(<FeatureTiles />);
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Buy a whole basket", "Build your own", "Send it as a gift", "Recurring buys", "Ask anything", "Open on weekends"]);
+    expect(screen.getByText("06")).toBeInTheDocument();
+  });
+
+  it("opens one answer at a time, starting with the first", () => {
+    render(<FaqSection />);
+    const buttons = screen.getAllByRole("button");
+    expect(buttons.map((b) => b.getAttribute("aria-expanded"))).toEqual(["true", "false", "false", "false"]);
+    fireEvent.click(buttons[2]);
+    expect(buttons.map((b) => b.getAttribute("aria-expanded"))).toEqual(["false", "false", "true", "false"]);
   });
 
   it("tracking is a no-op without a PostHog key", () => {

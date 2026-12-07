@@ -5,8 +5,8 @@ import { appUrl } from "@/lib/app-url";
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto w-full max-w-landing px-5 lg:px-6">
-      <div className="mt-18 flex flex-col gap-7 border-t border-line pt-11 pb-7 lg:mt-27 lg:flex-row lg:gap-16 lg:pt-16 lg:pb-10">
+    <footer className="mx-auto w-full max-w-305 px-5 lg:px-12.5">
+      <div className="flex flex-col gap-7 border-t border-line pt-11 pb-7 lg:mt-27 lg:flex-row lg:gap-16 lg:pt-16 lg:pb-10">
         <div className="flex flex-col gap-3 lg:mr-auto">
           <Logo size="lg" />
           <p className="max-w-75 text-small text-ink-2">Baskets of tokenized stocks on Base, from $5. Buy them, share them or send them as gifts.</p>
@@ -36,8 +36,6 @@ export function SiteFooter() {
         <span className="max-w-3xl">{LEGAL}</span>
         <span className="flex-none">© 2026 Basquet</span>
       </div>
-      {/* The name across the bottom, fading into the page. */}
-      <p aria-hidden className="pointer-events-none overflow-hidden bg-linear-to-b from-glass-3 to-transparent bg-clip-text text-center text-wordmark text-transparent select-none">basquet</p>
     </footer>
   );
 }

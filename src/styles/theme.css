@@ -86,6 +86,8 @@
   --color-bronze: #c98250;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
+  --color-tile: var(--tile);
+  --color-tile-2: var(--tile-2);
   --color-surface-2: var(--surface-2);
   --color-glow: var(--glow);
   --color-glow-2: var(--glow-2);

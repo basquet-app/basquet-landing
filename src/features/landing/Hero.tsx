@@ -1,42 +1,50 @@
-import { PROMISES } from "@/constants/landing";
-import { FloatingOrbs } from "./FloatingOrbs";
+import { BrowserShot, PhoneShot } from "./Devices";
 import { GetTheApps } from "./GetTheApps";
-import { Pill } from "./Pill";
-import { ProductShots } from "./ProductShots";
+import { HeroScene } from "./HeroScene";
 
-// Three glass balls in the logo's sizes, biggest in lime, beside the short second line where they never cover the words.
-const ORBS = [
-  { tone: "lime" as const, className: "top-60 left-[8%] size-28" },
-  { className: "top-64 right-[9%] size-20 [animation-delay:-3s]" },
-  { className: "top-[27rem] left-[15%] size-12 [animation-delay:-5s]" },
+const LINES = [
+  ["Baskets", "of", "stocks,"],
+  ["from", "$5."],
 ];
+// One delay per word, in reading order (Tailwind needs each class written out in full).
+const WORD_DELAYS = [["[animation-delay:0ms]", "[animation-delay:70ms]", "[animation-delay:140ms]"], ["[animation-delay:240ms]", "[animation-delay:310ms]"]];
 
-// The promise under one soft spotlight, the two ways in, and both apps on screen underneath.
+// The promise on the left and a basket filling up on the right; below them, the web app with the iPhone app in front of it.
 export function Hero() {
   return (
-    <section className="px-2 pt-1 sm:px-3 lg:px-4">
-      <div className="spotlight grain relative isolate overflow-hidden rounded-xl shadow-hairline lg:rounded-band">
-        <FloatingOrbs orbs={ORBS} className="hidden lg:block" />
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 pt-14 pb-12 text-center lg:pt-22 lg:pb-16">
-          <Pill>Live on Base</Pill>
-          <h1 className="mt-6 text-hero-sm text-balance lg:mt-8 lg:text-hero">
-            Baskets of stocks,
-            <br />
-            <span className="text-ink-3">from $5</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-intro-sm text-ink-2 lg:mt-7 lg:text-intro">Buy a group of stocks around one idea in a single tap, on the web or on your iPhone.</p>
-          <GetTheApps where="hero" className="mt-8 lg:mt-10" />
-          <ul className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-small text-ink-2">
-            {PROMISES.map((p) => (
-              <li key={p.title} className="flex items-center gap-2">
-                <span aria-hidden className="size-1.5 rounded-full bg-lime" />
-                {p.title}
-              </li>
+    <section className="pt-12 pb-16 lg:pt-16 lg:pb-24">
+      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
+        <div className="flex flex-col items-start text-left">
+          <p className="flex items-center gap-2.5 text-small text-ink-2 motion-safe:animate-rise">
+            <span aria-hidden className="relative flex size-2 flex-none">
+              <span className="absolute inset-0 animate-ping rounded-full bg-lime opacity-60 motion-reduce:hidden" />
+              <span className="relative size-2 rounded-full bg-lime" />
+            </span>
+            Live on Base, for everyone outside the US
+          </p>
+          <h1 className="mt-5 text-x-hero text-balance lg:text-headline">
+            {LINES.map((line, l) => (
+              <span key={line.join(" ")} className="block">
+                {line.map((w, i) => (
+                  <span key={w} className={`inline-block motion-safe:animate-rise ${WORD_DELAYS[l][i]}`}>
+                    {w}
+                    {i < line.length - 1 ? " " : null}
+                  </span>
+                ))}
+              </span>
             ))}
-          </ul>
+          </h1>
+          <p className="mt-5 max-w-md text-lead text-ink-2 motion-safe:animate-rise motion-safe:[animation-delay:380ms]">Pick an idea and buy every stock in it at once, in a single tap. On the web or your iPhone.</p>
+          <GetTheApps where="hero" className="mt-8 motion-safe:animate-rise motion-safe:[animation-delay:480ms]" />
         </div>
-        <div className="relative z-10 px-4 sm:px-8 lg:px-12">
-          <ProductShots />
+        <div className="motion-safe:animate-rise motion-safe:[animation-delay:300ms]">
+          <HeroScene />
+        </div>
+      </div>
+      <div className="mx-auto mt-20 max-w-4xl perspective-[1600px] lg:mt-28">
+        <div className="tilt-in relative pr-6 pb-8 sm:pr-10 sm:pb-12">
+          <BrowserShot />
+          <PhoneShot className="absolute right-0 bottom-0 w-[24%] min-w-24 max-w-52" />
         </div>
       </div>
     </section>

@@ -1,36 +1,21 @@
-import { Icon } from "@/components/ui/Icon";
-import { FAQ, SUPPORT_EMAIL } from "@/constants/landing";
-import { Container } from "./Container";
-import { SectionIntro } from "./SectionIntro";
+import { SUPPORT_EMAIL } from "@/constants/landing";
+import { FaqList } from "./FaqList";
+import { Section } from "./Section";
+import { Title } from "./Title";
 
-// The title on the left, the questions as one list on the right. Native <details>, so it opens with the keyboard and works without JavaScript.
+// The title and a way to write in on the left half, the questions as one plain list on the right.
 export function FaqSection() {
   return (
-    <Container id="faq" className="pb-18 lg:pb-27">
-      <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <div className="flex flex-col gap-5">
-          <SectionIntro kicker="FAQ" title="Your questions," fade="answered." />
-          <p className="text-body text-ink-2">
-            Something else? Write to{" "}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="focus-ring rounded-sm text-ink underline decoration-ink-3 underline-offset-4 hover:decoration-ink">
-              {SUPPORT_EMAIL}
-            </a>
-          </p>
+    <Section id="faq">
+      <div className="reveal grid gap-10 lg:grid-cols-[1fr_516px] lg:gap-8">
+        <div className="flex flex-col items-start gap-6">
+          <Title title="Your questions, answered" fade="Everything you need to know" />
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="focus-ring flex h-9 items-center rounded-full bg-paper px-4 text-small font-semibold text-on-paper transition-opacity hover:opacity-85">
+            Write to us
+          </a>
         </div>
-        <div className="flex flex-col gap-2.5">
-          {FAQ.map((f, i) => (
-            <details key={f.q} open={i < 2} className="group rounded-md bg-surface px-5.5 py-4.5 shadow-hairline lg:px-6 lg:py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm text-section focus-ring">
-                {f.q}
-                <span className="grid size-7 flex-none place-items-center rounded-full bg-glass-2 text-ink-2 transition-transform duration-200 group-open:rotate-45">
-                  <Icon name="plus" size={16} />
-                </span>
-              </summary>
-              <p className="mt-2.5 text-body text-ink-2">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList />
       </div>
-    </Container>
+    </Section>
   );
 }
