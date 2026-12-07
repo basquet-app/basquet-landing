@@ -37,7 +37,7 @@ export function Wallet() {
             </ul>
           </UiCard>
         </div>
-        <p className="self-end text-body text-ink-2">Every stock token sits in a wallet that’s yours, set up when you sign in. We only move them for trades you confirm.³</p>
+        <p className="self-end text-body text-ink-2">Every stock token sits in a wallet that’s yours, set up when you sign in. We only move them for trades you confirm.</p>
       </div>
     </Section>
   );

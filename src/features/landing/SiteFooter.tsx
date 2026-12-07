@@ -2,10 +2,8 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { FOOTER_LINKS, LEGAL, LEGAL_LINKS } from "@/constants/landing";
 import { appUrl } from "@/lib/app-url";
-import { Footnotes } from "./Footnotes";
 
-// `notes` adds the landing page's numbered small print; the legal pages have no numbers pointing to it.
-export function SiteFooter({ notes }: { notes?: boolean }) {
+export function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-305 px-5 lg:px-12.5">
       <div className="flex flex-col gap-7 border-t border-line pt-11 pb-7 lg:flex-row lg:gap-16 lg:pt-16 lg:pb-10">
@@ -34,12 +32,9 @@ export function SiteFooter({ notes }: { notes?: boolean }) {
           </ul>
         </nav>
       </div>
-      <div className="flex flex-col gap-4 border-t border-line pt-5 pb-10 text-caption text-ink-3 lg:pt-6 lg:pb-14">
-        {notes ? <Footnotes /> : null}
-        <div className="flex flex-col gap-2.5 text-ink-2 lg:flex-row lg:justify-between lg:gap-10">
-          <span className="max-w-3xl">{LEGAL}</span>
-          <span className="flex-none">© 2026 Basquet</span>
-        </div>
+      <div className="flex flex-col gap-2.5 border-t border-line pt-5 pb-10 text-caption text-ink-2 lg:flex-row lg:justify-between lg:gap-10 lg:pt-6 lg:pb-14">
+        <span className="max-w-3xl">{LEGAL}</span>
+        <span className="flex-none">© 2026 Basquet</span>
       </div>
     </footer>
   );

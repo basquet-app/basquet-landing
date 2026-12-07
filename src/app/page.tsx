@@ -3,6 +3,7 @@ import { BuiltFor } from "@/features/landing/BuiltFor";
 import { FaqSection } from "@/features/landing/FaqSection";
 import { FeatureTiles } from "@/features/landing/FeatureTiles";
 import { ClosingCta } from "@/features/landing/ClosingCta";
+import { Details } from "@/features/landing/Details";
 import { Hero } from "@/features/landing/Hero";
 import { HowItWorks } from "@/features/landing/HowItWorks";
 import { Social } from "@/features/landing/Social";
@@ -31,10 +32,11 @@ export default async function LandingPage() {
           <FeatureTiles />
           <Social />
           <Wallet />
+          <Details />
           <FaqSection />
           <ClosingCta />
         </main>
-        <SiteFooter notes />
+        <SiteFooter />
       </div>
     </div>
   );
