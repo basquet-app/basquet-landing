@@ -18,5 +18,5 @@ export const POST_ACTIONS: Record<string, { icon: IconName; ink: string; badge: 
 // An example feed for the picture, with real baskets and their 1-year returns (Dec 7, 2026); the people are illustrative.
 export const FEED = [
   { name: "Maya Chen", handle: "maya", lime: true, action: "Bought", time: "2h", body: "Betting on the software side of AI", basket: "AI Software", tickers: ["ANT", "PLTR", "MSFT"], ret: 12.83, reactions: [{ emoji: "🚀", count: 4, mine: true }, { emoji: "🔥", count: 2, mine: false }] },
-  { name: "Leo Park", handle: "leo", action: "Copied", time: "5h", body: "", basket: "Moonshots", tickers: ["SPCX", "TSLA", "MSTR"], ret: 4.24, reactions: [{ emoji: "👏", count: 1, mine: false }] },
+  { name: "Leo Park", handle: "leo", action: "Bought", time: "5h", body: "", basket: "Moonshots", tickers: ["SPCX", "TSLA", "MSTR"], ret: 4.24, reactions: [{ emoji: "👏", count: 1, mine: false }] },
 ];

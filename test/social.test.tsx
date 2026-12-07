@@ -8,6 +8,8 @@ describe("social section", () => {
     for (const t of ["Follow people", "Copy in one tap", "Earn when they copy", "Send a basket"]) expect(screen.getByText(t)).toBeInTheDocument();
     expect(screen.getByText("AI Software")).toBeInTheDocument();
     expect(screen.getAllByText("Follow")).toHaveLength(2);
-    expect(screen.getByText("Copied")).toBeInTheDocument();
+    // The app only posts buys and sells, so the example feed does too.
+    expect(screen.getAllByText("Bought")).toHaveLength(2);
+    expect(screen.queryByText("Copied")).toBeNull();
   });
 });

@@ -6,9 +6,9 @@ import { STAGGER } from "./stagger";
 import { UiCard } from "./UiCard";
 
 const RUNS = [
-  { day: "Mon, Dec 8", state: "Bought", done: true },
-  { day: "Mon, Dec 15", state: "Next" },
-  { day: "Mon, Dec 22", state: "$25.00" },
+  { day: "Mon, Dec 7", state: "Bought", done: true },
+  { day: "Mon, Dec 14", state: "Next" },
+  { day: "Mon, Dec 21", state: "$25.00" },
 ];
 
 // A weekly buy of Moonshots, as in the app: the basket and amount, How often on Weekly, and the buys it has done and will do.

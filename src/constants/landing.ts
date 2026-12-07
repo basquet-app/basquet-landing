@@ -52,7 +52,7 @@ export const TILES = [
   { key: "split", title: "Buy a whole basket", text: "Your money is split across every stock and bought in one go." },
   { key: "weights", title: "Build your own", text: "Pick the stocks, set the weights and share it. Earn a small fee when others buy it." },
   { key: "gift", title: "Send it as a gift", text: "To a username, an email or as a link. They claim it in one tap." },
-  { key: "recurring", title: "Recurring buys", text: "The same basket every week or month, from $5. Pause any time." },
+  { key: "recurring", title: "Recurring buys", text: "The same basket every week or month, from $5. Pause or cancel any time." },
   { key: "ask", title: "Ask anything", text: "Ask about a basket or a stock in plain words. It explains, and you decide." },
   { key: "weekend", title: "Open on weekends", text: "Stocks on Base trade every day, so you can buy on a Saturday." },
 ] as const;
@@ -67,7 +67,7 @@ export const PROMISES = [
 export const FAQ = [
   { q: "What is a tokenized stock?", a: "A token on Base that follows the price of one share and is backed by the real share. We buy them for you and show them like any other holding." },
   { q: "Do I need a crypto wallet?", a: "No. Sign in with email, Apple or Google and we set up a wallet for you. There’s no seed phrase to write down." },
-  { q: "How much does it cost?", a: "Baskets start at $5. We pay the network fees on every buy, sell and gift." },
+  { q: "How much does it cost?", a: "Baskets start at $5. We pay the network fees on every buy, sell and gift. A basket made by someone else includes their small creator fee, shown before you buy." },
   { q: "Is Basquet financial advice?", a: "No. Baskets, the feed and Ask help you look around, and you decide what to buy. Investing involves risk." },
 ];
 
