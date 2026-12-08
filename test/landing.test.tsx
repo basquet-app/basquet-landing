@@ -10,9 +10,9 @@ import { TESTFLIGHT_URL } from "@/constants/landing";
 import { track } from "@/lib/observability/analytics";
 
 describe("landing page", () => {
-  it("opens the web app's baskets and the iPhone app from the hero, with no sign-in link", () => {
+  it("opens the web app's home and the iPhone app from the hero, with no sign-in link", () => {
     render(<Hero />);
-    expect(screen.getByRole("link", { name: "Open the web app" })).toHaveAttribute("href", "http://localhost:3100/baskets");
+    expect(screen.getByRole("link", { name: "Open the web app" })).toHaveAttribute("href", "http://localhost:3100/");
     expect(screen.getByRole("link", { name: "Get the iPhone app" })).toHaveAttribute("href", TESTFLIGHT_URL);
     expect(screen.queryByRole("link", { name: /sign in|start with/i })).not.toBeInTheDocument();
     expect(screen.getByAltText(/AI Software basket in the Basquet web app/)).toBeInTheDocument();

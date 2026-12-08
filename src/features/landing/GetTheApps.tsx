@@ -11,7 +11,7 @@ export function GetTheApps({ where, compact, stacked, className }: GetTheAppsPro
   const size = compact ? "sm" : "md";
   return (
     <div className={cn("flex gap-2.5", stacked ? "w-full flex-col" : "flex-wrap", className)}>
-      <CtaLink cta={`${where}_open_app`} href={appUrl("/baskets")} variant="secondary" size={size} block={stacked}>
+      <CtaLink cta={`${where}_open_app`} href={appUrl("/")} variant="secondary" size={size} block={stacked}>
         Open the web app
       </CtaLink>
       <CtaLink cta={`${where}_testflight`} href={TESTFLIGHT_URL} target="_blank" rel="noreferrer" variant="tertiary" size={size} block={stacked}>
