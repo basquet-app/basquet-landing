@@ -40,11 +40,11 @@ export const BASKETS = [
 ];
 
 // Good to know: what the small print says, as features, each with its catch in plain words.
-export const DETAILS: { icon: IconName; title: string; text: string }[] = [
-  { icon: "zap", title: "No network fees", text: "Basquet pays the Base network fee on every buy, sell and gift. A basket made by someone else includes their small creator fee, shown before you buy." },
-  { icon: "sun", title: "Open every day", text: "Stocks on Base trade every day, including when US markets are closed. Prices can move more while markets are shut." },
-  { icon: "shield", title: "Backed by real shares", text: "Each token follows the price of a share and is backed by it. It isn’t the share itself and may not carry rights like voting." },
-  { icon: "alert", title: "Know the risks", text: "You can lose the money you put in, and nothing on Basquet is financial advice. Not available in every country, including the United States." },
+export const DETAILS: { icon: IconName; tone: string; title: string; text: string }[] = [
+  { icon: "zap", tone: "bg-lime/15 text-lime", title: "No network fees", text: "Basquet pays the Base network fee on every buy, sell and gift. A basket made by someone else includes their small creator fee, shown before you buy." },
+  { icon: "sun", tone: "bg-amber/15 text-amber", title: "Open every day", text: "Stocks on Base trade every day, including when US markets are closed. Prices can move more while markets are shut." },
+  { icon: "shield", tone: "bg-up-soft text-up", title: "Backed by real shares", text: "Each token follows the price of a share and is backed by it. It isn’t the share itself and may not carry rights like voting." },
+  { icon: "alert", tone: "bg-down-soft text-down", title: "Know the risks", text: "You can lose the money you put in, and nothing on Basquet is financial advice. Not available in every country, including the United States." },
 ];
 
 // The numbered tiles, in order; each tile's picture is chosen by its key.
