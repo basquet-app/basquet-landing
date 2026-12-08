@@ -15,7 +15,7 @@ export function Details() {
         </div>
         <ul className="grid gap-x-12 sm:grid-cols-2 lg:pl-12">
           {DETAILS.map((d) => (
-            <li key={d.title} className="reveal flex gap-4 border-t border-line pt-6 pb-10">
+            <li key={d.title} className="reveal flex gap-4 border-t border-line pt-6 pb-10 first:border-t-0 first:pt-0 sm:nth-2:border-t-0 sm:nth-2:pt-0">
               <Glyph icon={d.icon} tone={d.tone} />
               <div className="flex flex-col gap-1.5 pt-2">
                 <h3 className="text-lead font-medium">{d.title}</h3>
